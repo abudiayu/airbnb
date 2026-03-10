@@ -1,6 +1,5 @@
 import Navbar from "../components/Navbar";
 import SearchBar from "../components/SearchBar";
-import Categories from "../components/Categories";
 import Listings from "../components/Listings";
 import Footer from "../components/Footer";
 
@@ -16,7 +15,6 @@ const Home = () => {
         </div>
       </div>
 
-      <Categories />
       <Listings />
       <Footer />
     </div>

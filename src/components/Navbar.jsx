@@ -1,14 +1,84 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "./ui/button";
+import LocationPopup from "./LocationPopup";
+import DatePopup from "./DatePopup";
+import GuestPopup from "./GuestPopup";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("homes");
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [activeSearch, setActiveSearch] = useState(null);
+  const [location, setLocation] = useState("");
+  const [dateRange, setDateRange] = useState({ checkIn: null, checkOut: null });
+  const [guests, setGuests] = useState({ adults: 0, children: 0, infants: 0, pets: 0 });
+  
+  const searchRef = useRef(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+        setIsExpanded(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Click outside detection
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (searchRef.current && !searchRef.current.contains(event.target)) {
+        setActiveSearch(null);
+      }
+    };
+
+    if (activeSearch) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [activeSearch]);
+
+  const positions = {
+    where: "translateX(0%)",
+    when: "translateX(100%)",
+    who: "translateX(200%)"
+  };
+
+  const formatDateRange = () => {
+    if (!dateRange.checkIn && !dateRange.checkOut) return "Add dates";
+    if (dateRange.checkIn && !dateRange.checkOut) {
+      return dateRange.checkIn.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+    if (dateRange.checkIn && dateRange.checkOut) {
+      return `${dateRange.checkIn.toLocaleDateString("en-US", { month: "short", day: "numeric" })} - ${dateRange.checkOut.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+    }
+    return "Add dates";
+  };
+
+  const formatGuests = () => {
+    const total = guests.adults + guests.children;
+    if (total === 0) return "Add guests";
+    return `${total} guest${total > 1 ? "s" : ""}`;
+  };
+
+  const handleCompactTabClick = (tab) => {
+    setIsExpanded(true);
+    setActiveSearch(tab);
+  };
 
   return (
     <nav className="sticky top-0 z-50 bg-white border-b border-gray-200">
       <div className="max-w-[2520px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* Main Navbar */}
+        {/* Main Navbar - Fixed Height */}
         <div className="flex items-center justify-between h-20">
           {/* Left: Logo */}
           <div className="flex-shrink-0">
@@ -21,219 +91,232 @@ const Navbar = () => {
             </a>
           </div>
 
-          {/* Center: Navigation Tabs (Desktop) */}
-          <div className="hidden md:flex items-center gap-6 absolute left-1/2 transform -translate-x-1/2">
-            <button
-              onClick={() => setActiveTab("homes")}
-              className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold transition-all relative hover:scale-105 ${
-                activeTab === "homes" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
-              }`}
-            >
-              <img 
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpwhCz5H_rfR54IqWI9UP07H19DKjUWaJn5Q&s" 
-                alt="Homes" 
-                className="w-10 h-10 object-contain transition-transform hover:scale-110"
-              />
-              Homes
-              {activeTab === "homes" && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
-              )}
-            </button>
+          {/* Center: Search Bar or Navigation Tabs */}
+          <div className="hidden md:flex items-center absolute left-1/2 transform -translate-x-1/2">
+            {isScrolled && !isExpanded ? (
+              /* Compact Search Tabs - 3 sections */
+              <button 
+                className="flex items-center gap-3 px-4 py-2.5 border border-gray-300 rounded-full shadow-sm hover:shadow-md transition-all duration-300 bg-white"
+                onClick={() => handleCompactTabClick("where")}
+              >
+                <span className="text-sm font-semibold text-gray-900">Anywhere</span>
+                <div className="h-6 w-px bg-gray-300" />
+                <span className="text-sm font-semibold text-gray-900">Any week</span>
+                <div className="h-6 w-px bg-gray-300" />
+                <span className="text-sm text-gray-500">Add guests</span>
+                <div className="bg-rose-500 p-2 rounded-full ml-2">
+                  <svg className="h-3 w-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+              </button>
+            ) : !isScrolled ? (
+              /* Navigation Tabs */
+              <div className="flex items-center gap-6 transition-all duration-300 ease-in-out">
+                <button
+                  onClick={() => setActiveTab("homes")}
+                  className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold transition-all relative hover:scale-105 ${
+                    activeTab === "homes" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
+                  }`}
+                >
+                  <img 
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpwhCz5H_rfR54IqWI9UP07H19DKjUWaJn5Q&s" 
+                    alt="Homes" 
+                    className="w-10 h-10 object-contain transition-transform hover:scale-110"
+                  />
+                  Homes
+                  {activeTab === "homes" && (
+                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
+                  )}
+                </button>
 
-            <button
-              onClick={() => setActiveTab("experiences")}
-              className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold transition-all relative hover:scale-105 ${
-                activeTab === "experiences" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
-              }`}
-            >
-              <img 
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJTWgTyR-TVF_Nmpqetaq_Uxlyob1_M9eO_w&s" 
-                alt="Experiences" 
-                className="w-10 h-10 object-contain transition-transform hover:scale-110"
-              />
-              Experiences
-              <span className="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                NEW
-              </span>
-              {activeTab === "experiences" && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
-              )}
-            </button>
+                <button
+                  onClick={() => setActiveTab("experiences")}
+                  className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold transition-all relative hover:scale-105 ${
+                    activeTab === "experiences" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
+                  }`}
+                >
+                  <img 
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJTWgTyR-TVF_Nmpqetaq_Uxlyob1_M9eO_w&s" 
+                    alt="Experiences" 
+                    className="w-10 h-10 object-contain transition-transform hover:scale-110"
+                  />
+                  Experiences
+                  <span className="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">NEW</span>
+                  {activeTab === "experiences" && (
+                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
+                  )}
+                </button>
 
-            <button
-              onClick={() => setActiveTab("services")}
-              className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold transition-all relative hover:scale-105 ${
-                activeTab === "services" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
-              }`}
-            >
-              <img 
-                src="https://www.shutterstock.com/image-vector/classic-restaurant-serving-cloche-icon-600w-2708870087.jpg" 
-                alt="Services" 
-                className="w-10 h-10 object-contain transition-transform hover:scale-110"
-              />
-              Services
-              <span className="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                NEW
-              </span>
-              {activeTab === "services" && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
-              )}
-            </button>
+                <button
+                  onClick={() => setActiveTab("services")}
+                  className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold transition-all relative hover:scale-105 ${
+                    activeTab === "services" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
+                  }`}
+                >
+                  <img 
+                    src="https://www.shutterstock.com/image-vector/classic-restaurant-serving-cloche-icon-600w-2708870087.jpg" 
+                    alt="Services" 
+                    className="w-10 h-10 object-contain transition-transform hover:scale-110"
+                  />
+                  Services
+                  <span className="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">NEW</span>
+                  {activeTab === "services" && (
+                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
+                  )}
+                </button>
+              </div>
+            ) : null}
           </div>
 
           {/* Right: Actions */}
           <div className="flex items-center gap-2">
-            {/* Become a host */}
-            <a
-              href="#"
-              className="hidden lg:block text-sm font-semibold text-gray-800 hover:bg-gray-50 px-3 py-2 rounded-full transition-colors whitespace-nowrap"
-            >
+            <a href="#" className="hidden lg:block text-sm font-semibold text-gray-800 hover:bg-gray-50 px-3 py-2 rounded-full transition-colors whitespace-nowrap">
               Become a host
             </a>
 
-            {/* Globe icon */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="hidden sm:flex rounded-full hover:bg-gray-100 transition-colors h-10 w-10 "
-              aria-label="Language and currency"
-            >
-              <svg
-                className="h-10 w-10 text-gray-700"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                strokeWidth={2.5}
-              >
+            <Button variant="ghost" size="icon" className="hidden sm:flex rounded-full hover:bg-gray-100 transition-colors h-10 w-10" aria-label="Language and currency">
+              <svg className="h-10 w-10 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                 <circle cx="12" cy="12" r="10" />
                 <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
               </svg>
             </Button>
 
-            {/* User menu */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="flex items-center gap-3 border border-gray-300 rounded-full pl-2 pr-2 py-1.5 hover:shadow-md transition-shadow"
               aria-label="User menu"
             >
-              <svg
-                className="h-4 w-4 text-gray-700"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
+              <svg className="h-4 w-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
           </div>
         </div>
 
-        {/* Search Bar Section */}
-        <div className="py-6 mb-10">
-          <div className="max-w-4xl mx-auto">
-            <div className="flex items-center w-full bg-white border border-gray-200 rounded-full shadow-md hover:shadow-lg transition-shadow duration-200 cursor-pointer">
+        {/* Large Search Bar Section - Shows at top OR when expanded after scroll */}
+        <div className={`transition-all duration-500 ease-in-out ${
+          !isScrolled || isExpanded
+            ? 'max-h-[800px] opacity-100 scale-100 translate-y-0' 
+            : 'max-h-0 opacity-0 scale-95 -translate-y-4'
+        }`}>
+          <div className="py-6 mb-10">
+            <div className="max-w-4xl mx-auto" ref={searchRef}>
+              {/* Large Search Bar */}
+              <div className={`relative flex items-center w-full h-16 border rounded-full transition-all duration-300 ${
+                activeSearch 
+                  ? "bg-[#EBEBEB] border-[#EBEBEB] shadow-lg" 
+                  : "bg-white border-gray-300 shadow-sm hover:shadow-md"
+              }`}>
+                
+                {/* Container for the three sections with sliding pill */}
+                <div className="relative flex items-center flex-1 h-full overflow-hidden">
+                  {/* Sliding White Pill Indicator */}
+                  {activeSearch && (
+                    <div 
+                      className="absolute top-2 left-2 bottom-2 w-[calc(33.333%-8px)] bg-white rounded-full shadow-lg transition-all duration-300 ease-in-out"
+                      style={{ transform: positions[activeSearch] }}
+                    />
+                  )}
 
-              {/* Where */}
-              <div className="flex flex-col flex-1 h-full justify-center px-8 py-3 hover:bg-gray-100 transition-colors duration-200 rounded-l-full">
-                <span className="text-xs font-semibold text-gray-900">Where</span>
-                <span className="text-sm text-gray-500 truncate">Search destinations</span>
+                  {/* Where */}
+                  <button
+                    onClick={() => setActiveSearch(activeSearch === "where" ? null : "where")}
+                    className={`relative z-10 flex flex-col flex-1 justify-center px-8 h-full transition-colors duration-200 ${
+                      !activeSearch && "hover:bg-gray-50 rounded-l-full"
+                    }`}
+                  >
+                    <span className="text-xs font-semibold text-gray-900 text-left">Where</span>
+                    <span className={`text-sm truncate text-left ${
+                      location ? "text-gray-900 font-medium" : "text-gray-500"
+                    }`}>
+                      {location || "Search destinations"}
+                    </span>
+                  </button>
+
+                  {/* Divider */}
+                  {!activeSearch && <div className="h-8 w-px bg-gray-300" />}
+
+                  {/* When */}
+                  <button
+                    onClick={() => setActiveSearch(activeSearch === "when" ? null : "when")}
+                    className={`relative z-10 flex flex-col flex-1 justify-center px-6 h-full transition-colors duration-200 ${
+                      !activeSearch && "hover:bg-gray-50"
+                    }`}
+                  >
+                    <span className="text-xs font-semibold text-gray-900 text-left">When</span>
+                    <span className={`text-sm truncate text-left ${
+                      (dateRange.checkIn || dateRange.checkOut) ? "text-gray-900 font-medium" : "text-gray-500"
+                    }`}>
+                      {formatDateRange()}
+                    </span>
+                  </button>
+
+                  {/* Divider */}
+                  {!activeSearch && <div className="h-8 w-px bg-gray-300" />}
+
+                  {/* Who */}
+                  <button
+                    onClick={() => setActiveSearch(activeSearch === "who" ? null : "who")}
+                    className={`relative z-10 flex flex-col flex-1 justify-center px-6 h-full transition-colors duration-200 ${
+                      !activeSearch && "hover:bg-gray-50 rounded-r-full"
+                    }`}
+                  >
+                    <span className="text-xs font-semibold text-gray-900 text-left">Who</span>
+                    <span className={`text-sm truncate text-left ${
+                      (guests.adults + guests.children) > 0 ? "text-gray-900 font-medium" : "text-gray-500"
+                    }`}>
+                      {formatGuests()}
+                    </span>
+                  </button>
+                </div>
+
+                {/* Search Button */}
+                <button className="relative z-10 bg-rose-500 p-3 mr-2 rounded-full hover:bg-rose-600 transition-all duration-200 flex items-center justify-center flex-shrink-0">
+                  <svg className="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  {activeSearch && (
+                    <span className="ml-2 text-white font-semibold text-sm whitespace-nowrap">Search</span>
+                  )}
+                </button>
               </div>
 
-              {/* Divider */}
-              <div className="h-10 w-px bg-gray-200 hidden sm:block" />
-
-              {/* When */}
-              <div className="flex flex-col flex-1 h-full justify-center px-4 py-3 hover:bg-gray-100 transition-colors duration-200 hidden sm:flex">
-                <span className="text-xs font-semibold text-gray-900">When</span>
-                <span className="text-sm text-gray-500 truncate">Add dates</span>
-              </div>
-
-              {/* Divider */}
-              <div className="h-10 w-px bg-gray-200 hidden sm:block" />
-
-              {/* Who */}
-              <div className="flex flex-col flex-1 h-full justify-center px-4 py-3 hover:bg-gray-100 transition-colors duration-200 hidden sm:flex rounded-r-full">
-                <span className="text-xs font-semibold text-gray-900">Who</span>
-                <span className="text-sm text-gray-500 truncate">Add guests</span>
-              </div>
-
-              {/* Search Icon */}
-              <div className="bg-rose-500 p-3 mr-3 p rounded-full ml-3 hover:bg-rose-600 transition-colors duration-200 flex items-center justify-center">
-                <svg
-                  className="h-5 w-5 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2.5}
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                  />
-                </svg>
-              </div>
+              {/* Popups - Positioned below search bar */}
+              {activeSearch === "where" && (
+                <div className="animate-fadeIn">
+                  <LocationPopup location={location} setLocation={setLocation} />
+                </div>
+              )}
+              
+              {activeSearch === "when" && (
+                <div className="animate-fadeIn">
+                  <DatePopup dateRange={dateRange} setDateRange={setDateRange} />
+                </div>
+              )}
+              
+              {activeSearch === "who" && (
+                <div className="animate-fadeIn">
+                  <GuestPopup guests={guests} setGuests={setGuests} />
+                </div>
+              )}
             </div>
           </div>
         </div>
       </div>
+
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
         <div className="absolute right-4 top-20 mt-2 w-64 max-h-96 bg-white rounded-lg shadow-xl overflow-y-auto divide-y divide-gray-200 z-50 scroll-smooth">
-          
-          {/* Help Center */}
-          <a
-            href="#"
-            className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-          >
-            Help Center
-          </a>
-
-          {/* Become a host */}
+          <a href="#" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">Help Center</a>
           <a href="#" className="block px-4 py-3 hover:bg-gray-50 transition-colors">
             <div className="text-sm font-medium text-gray-900">Become a host</div>
-            <div className="text-xs text-gray-500 mt-1">
-              It's easy to start hosting and earn extra income.
-            </div>
+            <div className="text-xs text-gray-500 mt-1">It's easy to start hosting and earn extra income.</div>
           </a>
-
-          {/* Refer a Host */}
-          <a
-            href="#"
-            className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-          >
-            Refer a Host
-          </a>
-
-          {/* Find a co-host */}
-          <a
-            href="#"
-            className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-          >
-            Find a co-host
-          </a>
-
-          {/* Gift cards */}
-          <a
-            href="#"
-            className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-          >
-            Gift cards
-          </a>
-
-          {/* Log in or sign up */}
-          <a
-            href="#"
-            className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-          >
-            Log in or sign up
-          </a>
-
+          <a href="#" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">Refer a Host</a>
+          <a href="#" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">Find a co-host</a>
+          <a href="#" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">Gift cards</a>
+          <a href="#" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">Log in or sign up</a>
         </div>
       )}
     </nav>
