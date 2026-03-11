@@ -3,6 +3,7 @@ import { Button } from "./ui/button";
 import LocationPopup from "./LocationPopup";
 import DatePopup from "./DatePopup";
 import GuestPopup from "./GuestPopup";
+import LanguagePopup from "./LanguagePopup";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -10,6 +11,7 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeSearch, setActiveSearch] = useState(null);
+  const [isLanguagePopupOpen, setIsLanguagePopupOpen] = useState(false);
   const [location, setLocation] = useState("");
   const [dateRange, setDateRange] = useState({ checkIn: null, checkOut: null });
   const [guests, setGuests] = useState({ adults: 0, children: 0, infants: 0, pets: 0 });
@@ -175,7 +177,13 @@ const Navbar = () => {
               Become a host
             </a>
 
-            <Button variant="ghost" size="icon" className="hidden sm:flex rounded-full hover:bg-gray-100 transition-colors h-10 w-10" aria-label="Language and currency">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="hidden sm:flex rounded-full hover:bg-gray-100 transition-colors h-10 w-10" 
+              aria-label="Language and currency"
+              onClick={() => setIsLanguagePopupOpen(true)}
+            >
               <svg className="h-10 w-10 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                 <circle cx="12" cy="12" r="10" />
                 <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -319,6 +327,9 @@ const Navbar = () => {
           <a href="#" className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">Log in or sign up</a>
         </div>
       )}
+
+      {/* Language Popup */}
+      <LanguagePopup isOpen={isLanguagePopupOpen} onClose={() => setIsLanguagePopupOpen(false)} />
     </nav>
   );
 };

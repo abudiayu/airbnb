@@ -1,7 +1,5 @@
-import { useState } from "react";
-import PropertyCard from "./PropertyCard";
-import FeaturedCollection from "./FeaturedCollection";
 import FeaturedDestinations from "./FeaturedDestinations";
+import HorizontalListings from "./HorizontalListings";
 import { listings } from "../data/listings";
 import { 
   featuredHotels, 
@@ -16,68 +14,60 @@ import {
 const Listings = () => {
   return (
     <>
-      {/* Featured Hotels Collection */}
-      <FeaturedCollection
+      {/* Featured Hotels in Paris - Horizontal Scroll */}
+      <HorizontalListings
         title="Featured hotels in Paris"
-        subtitle="A collection of independent and handpicked hotels"
         listings={featuredHotels}
-        id="featured-hotels"
+        showSeeAll={true}
       />
 
-      {/* Available Next Month in London */}
-      <FeaturedCollection
+      {/* Available Next Month in London - Horizontal Scroll */}
+      <HorizontalListings
         title="Available next month in London"
-        subtitle="Book homes available next month in London"
         listings={londonListings}
-        id="london-next-month"
+        showSeeAll={true}
       />
 
-      {/* Stay in Rome */}
-      <FeaturedCollection
+      {/* Stay in Rome - Horizontal Scroll */}
+      <HorizontalListings
         title="Stay in Rome"
-        subtitle="Curated apartments and hotels in Rome"
         listings={romeListings}
-        id="stay-rome"
+        showSeeAll={true}
       />
 
-      {/* Available Next Month in Dubai */}
-      <FeaturedCollection
+      {/* Available Next Month in Dubai - Horizontal Scroll */}
+      <HorizontalListings
         title="Available next month in Dubai"
-        subtitle="Best stays for next month in Dubai"
         listings={dubaiListings}
-        id="dubai-next-month"
+        showSeeAll={true}
       />
 
-      {/* Stay in Budapest */}
-      <FeaturedCollection
+      {/* Stay in Budapest - Horizontal Scroll */}
+      <HorizontalListings
         title="Stay in Budapest"
-        subtitle="Cozy apartments in Budapest"
         listings={budapestListings}
-        id="stay-budapest"
+        showSeeAll={true}
       />
 
-      {/* Popular Homes in Cape Town */}
-      <FeaturedCollection
+      {/* Popular Homes in Cape Town - Horizontal Scroll */}
+      <HorizontalListings
         title="Popular homes in Cape Town"
-        subtitle="Explore top-rated homes in Cape Town"
         listings={capeTownListings}
-        id="popular-cape-town"
+        showSeeAll={true}
       />
 
-      {/* Check Out Homes in Milan */}
-      <FeaturedCollection
+      {/* Check Out Homes in Milan - Horizontal Scroll */}
+      <HorizontalListings
         title="Check out homes in Milan"
-        subtitle="Trendy and stylish Milan stays"
         listings={milanListings}
-        id="homes-milan"
+        showSeeAll={true}
       />
 
-      {/* Popular Homes in Paris */}
-      <FeaturedCollection
+      {/* Popular Homes in Paris - Horizontal Scroll */}
+      <HorizontalListings
         title="Popular homes in Paris"
-        subtitle="Discover unique stays with great reviews"
         listings={listings}
-        id="popular-paris"
+        showSeeAll={true}
       />
 
       {/* Featured Destinations Section */}

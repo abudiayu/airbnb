@@ -66,6 +66,70 @@ export const featuredHotels = [
     rating: 4.91,
     reviews: 167,
     date: "Mar 28 – Apr 2"
+  },
+  {
+    id: 107,
+    title: "Luxury Hotel Louvre",
+    location: "Louvre, Paris",
+    image: "https://images.unsplash.com/photo-1455587734955-081b22074882?w=800&q=80",
+    price: 520,
+    rating: 4.97,
+    reviews: 289,
+    isSuperhost: true,
+    date: "Apr 12 – 17"
+  },
+  {
+    id: 108,
+    title: "Boutique Hotel Marais",
+    location: "Le Marais, Paris",
+    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80",
+    price: 365,
+    rating: 4.93,
+    reviews: 201,
+    isSuperhost: true,
+    date: "Apr 8 – 13"
+  },
+  {
+    id: 109,
+    title: "Hotel Opera District",
+    location: "Opera, Paris",
+    image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&q=80",
+    price: 395,
+    rating: 4.94,
+    reviews: 178,
+    date: "Apr 15 – 20"
+  },
+  {
+    id: 110,
+    title: "Eiffel Tower View Hotel",
+    location: "7th Arrondissement, Paris",
+    image: "https://images.unsplash.com/photo-1549294413-26f195200c16?w=800&q=80",
+    price: 480,
+    rating: 4.96,
+    reviews: 267,
+    isSuperhost: true,
+    date: "Apr 3 – 8"
+  },
+  {
+    id: 111,
+    title: "Hotel Pigalle",
+    location: "Pigalle, Paris",
+    image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80",
+    price: 295,
+    rating: 4.89,
+    reviews: 145,
+    date: "Apr 18 – 23"
+  },
+  {
+    id: 112,
+    title: "Luxury Hotel Trocadéro",
+    location: "Trocadéro, Paris",
+    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
+    price: 550,
+    rating: 4.98,
+    reviews: 312,
+    isSuperhost: true,
+    date: "Apr 6 – 11"
   }
 ];
 
@@ -131,6 +195,69 @@ export const londonListings = [
     rating: 4.96,
     reviews: 221,
     isSuperhost: true,
+    date: "Available next month"
+  },
+  {
+    id: 207,
+    title: "Apartment in Shoreditch",
+    location: "Shoreditch, London",
+    image: "https://images.unsplash.com/photo-1502672023488-70e25813eb80?w=800&q=80",
+    price: 312,
+    rating: 4.94,
+    reviews: 198,
+    isSuperhost: true,
+    date: "Available next month"
+  },
+  {
+    id: 208,
+    title: "Studio in Notting Hill",
+    location: "Notting Hill, London",
+    image: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80",
+    price: 268,
+    rating: 4.91,
+    reviews: 167,
+    date: "Available next month"
+  },
+  {
+    id: 209,
+    title: "Loft in Covent Garden",
+    location: "Covent Garden, London",
+    image: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=800&q=80",
+    price: 345,
+    rating: 4.97,
+    reviews: 234,
+    isSuperhost: true,
+    date: "Available next month"
+  },
+  {
+    id: 210,
+    title: "Room in Kensington",
+    location: "Kensington, London",
+    image: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800&q=80",
+    price: 298,
+    rating: 4.89,
+    reviews: 145,
+    date: "Available next month"
+  },
+  {
+    id: 211,
+    title: "Apartment in Westminster",
+    location: "Westminster, London",
+    image: "https://images.unsplash.com/photo-1494526585095-c41746248156?w=800&q=80",
+    price: 389,
+    rating: 4.95,
+    reviews: 212,
+    isSuperhost: true,
+    date: "Available next month"
+  },
+  {
+    id: 212,
+    title: "Studio in Hackney",
+    location: "Hackney, London",
+    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+    price: 245,
+    rating: 4.88,
+    reviews: 156,
     date: "Available next month"
   }
 ];
@@ -198,6 +325,70 @@ export const romeListings = [
     rating: 4.88,
     reviews: 134,
     date: "May 10 – 15"
+  },
+  {
+    id: 307,
+    title: "Luxury Penthouse Parioli",
+    location: "Parioli, Rome",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+    price: 520,
+    rating: 4.97,
+    reviews: 245,
+    isSuperhost: true,
+    date: "May 15 – 20"
+  },
+  {
+    id: 308,
+    title: "Apartment Campo de' Fiori",
+    location: "Campo de' Fiori, Rome",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+    price: 295,
+    rating: 4.91,
+    reviews: 167,
+    date: "Apr 18 – 23"
+  },
+  {
+    id: 309,
+    title: "Studio Piazza Navona",
+    location: "Piazza Navona, Rome",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+    price: 340,
+    rating: 4.93,
+    reviews: 189,
+    isSuperhost: true,
+    date: "May 3 – 8"
+  },
+  {
+    id: 310,
+    title: "Villa Appia Antica",
+    location: "Appia Antica, Rome",
+    image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80",
+    price: 450,
+    rating: 4.95,
+    reviews: 223,
+    isSuperhost: true,
+    date: "May 12 – 17"
+  },
+  {
+    id: 311,
+    title: "Loft Ostiense",
+    location: "Ostiense, Rome",
+    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80",
+    price: 275,
+    rating: 4.89,
+    reviews: 156,
+    date: "Apr 28 – May 3"
+  },
+  {
+    id: 312,
+    title: "Apartment Aventino",
+    location: "Aventino, Rome",
+    image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80",
+    price: 365,
+    rating: 4.94,
+    reviews: 198,
+    isSuperhost: true,
+    date: "May 8 – 13"
   }
 ];
 
@@ -263,6 +454,69 @@ export const dubaiListings = [
     price: 590,
     rating: 4.96,
     reviews: 267,
+    isSuperhost: true,
+    date: "Available next month"
+  },
+  {
+    id: 407,
+    title: "Dubai Creek Apartment",
+    location: "Dubai Creek, Dubai",
+    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80",
+    price: 395,
+    rating: 4.92,
+    reviews: 187,
+    date: "Available next month"
+  },
+  {
+    id: 408,
+    title: "Arabian Ranches Villa",
+    location: "Arabian Ranches, Dubai",
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80",
+    price: 720,
+    rating: 4.98,
+    reviews: 298,
+    isSuperhost: true,
+    date: "Available next month"
+  },
+  {
+    id: 409,
+    title: "Dubai Hills Apartment",
+    location: "Dubai Hills Estate, Dubai",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+    price: 465,
+    rating: 4.94,
+    reviews: 223,
+    isSuperhost: true,
+    date: "Available next month"
+  },
+  {
+    id: 410,
+    title: "City Walk Studio",
+    location: "City Walk, Dubai",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+    price: 410,
+    rating: 4.90,
+    reviews: 178,
+    date: "Available next month"
+  },
+  {
+    id: 411,
+    title: "Dubai Sports City Flat",
+    location: "Dubai Sports City, Dubai",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+    price: 355,
+    rating: 4.87,
+    reviews: 156,
+    date: "Available next month"
+  },
+  {
+    id: 412,
+    title: "Jumeirah Village Villa",
+    location: "Jumeirah Village, Dubai",
+    image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80",
+    price: 540,
+    rating: 4.95,
+    reviews: 245,
     isSuperhost: true,
     date: "Available next month"
   }
@@ -331,6 +585,70 @@ export const budapestListings = [
     rating: 4.93,
     reviews: 176,
     date: "May 8 – 13"
+  },
+  {
+    id: 507,
+    title: "Luxury Apartment Váci Street",
+    location: "Váci Street, Budapest",
+    image: "https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?w=800&q=80",
+    price: 285,
+    rating: 4.96,
+    reviews: 234,
+    isSuperhost: true,
+    date: "May 10 – 15"
+  },
+  {
+    id: 508,
+    title: "Penthouse Margaret Island",
+    location: "Margaret Island, Budapest",
+    image: "https://images.unsplash.com/photo-1600585152915-d208bec867a1?w=800&q=80",
+    price: 320,
+    rating: 4.97,
+    reviews: 267,
+    isSuperhost: true,
+    date: "May 15 – 20"
+  },
+  {
+    id: 509,
+    title: "Studio Buda Castle",
+    location: "Buda Castle, Budapest",
+    image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800&q=80",
+    price: 190,
+    rating: 4.88,
+    reviews: 145,
+    date: "May 3 – 8"
+  },
+  {
+    id: 510,
+    title: "Apartment Heroes' Square",
+    location: "Heroes' Square, Budapest",
+    image: "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&q=80",
+    price: 235,
+    rating: 4.92,
+    reviews: 189,
+    date: "May 12 – 17"
+  },
+  {
+    id: 511,
+    title: "Loft Gozsdu Court",
+    location: "Gozsdu Court, Budapest",
+    image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80",
+    price: 255,
+    rating: 4.94,
+    reviews: 201,
+    isSuperhost: true,
+    date: "Apr 30 – May 5"
+  },
+  {
+    id: 512,
+    title: "Villa Gellért Hill",
+    location: "Gellért Hill, Budapest",
+    image: "https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=800&q=80",
+    price: 295,
+    rating: 4.95,
+    reviews: 223,
+    isSuperhost: true,
+    date: "May 18 – 23"
   }
 ];
 
@@ -398,6 +716,69 @@ export const capeTownListings = [
     rating: 4.89,
     reviews: 156,
     date: "Jun 10 – 15"
+  },
+  {
+    id: 607,
+    title: "Luxury Villa Bantry Bay",
+    location: "Bantry Bay, Cape Town",
+    image: "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?w=800&q=80",
+    price: 620,
+    rating: 4.98,
+    reviews: 312,
+    isSuperhost: true,
+    date: "Jun 15 – 20"
+  },
+  {
+    id: 608,
+    title: "Apartment Mouille Point",
+    location: "Mouille Point, Cape Town",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+    price: 295,
+    rating: 4.92,
+    reviews: 178,
+    date: "May 28 – Jun 2"
+  },
+  {
+    id: 609,
+    title: "Studio Tamboerskloof",
+    location: "Tamboerskloof, Cape Town",
+    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80",
+    price: 265,
+    rating: 4.90,
+    reviews: 167,
+    date: "Jun 3 – 8"
+  },
+  {
+    id: 610,
+    title: "Penthouse De Waterkant",
+    location: "De Waterkant, Cape Town",
+    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=80",
+    price: 385,
+    rating: 4.95,
+    reviews: 223,
+    isSuperhost: true,
+    date: "Jun 8 – 13"
+  },
+  {
+    id: 611,
+    title: "Beach House Hout Bay",
+    location: "Hout Bay, Cape Town",
+    image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80",
+    price: 480,
+    rating: 4.96,
+    reviews: 245,
+    isSuperhost: true,
+    date: "Jun 12 – 17"
+  },
+  {
+    id: 612,
+    title: "Loft Gardens",
+    location: "Gardens, Cape Town",
+    image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800&q=80",
+    price: 310,
+    rating: 4.93,
+    reviews: 189,
+    date: "Jun 5 – 10"
   }
 ];
 
@@ -465,5 +846,67 @@ export const milanListings = [
     reviews: 234,
     isSuperhost: true,
     date: "May 12 – 17"
+  },
+  {
+    id: 707,
+    title: "Penthouse Corso Como",
+    location: "Corso Como, Milan",
+    image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80",
+    price: 495,
+    rating: 4.97,
+    reviews: 278,
+    isSuperhost: true,
+    date: "May 15 – 20"
+  },
+  {
+    id: 708,
+    title: "Apartment Sempione",
+    location: "Sempione, Milan",
+    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80",
+    price: 335,
+    rating: 4.92,
+    reviews: 189,
+    date: "May 5 – 10"
+  },
+  {
+    id: 709,
+    title: "Studio Isola",
+    location: "Isola, Milan",
+    image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80",
+    price: 275,
+    rating: 4.88,
+    reviews: 156,
+    date: "May 18 – 23"
+  },
+  {
+    id: 710,
+    title: "Loft Tortona",
+    location: "Tortona, Milan",
+    image: "https://images.unsplash.com/photo-1600585152915-d208bec867a1?w=800&q=80",
+    price: 365,
+    rating: 4.94,
+    reviews: 212,
+    isSuperhost: true,
+    date: "May 10 – 15"
+  },
+  {
+    id: 711,
+    title: "Villa Città Studi",
+    location: "Città Studi, Milan",
+    image: "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&q=80",
+    price: 395,
+    rating: 4.93,
+    reviews: 198,
+    date: "May 20 – 25"
+  },
+  {
+    id: 712,
+    title: "Apartment Ticinese",
+    location: "Ticinese, Milan",
+    image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80",
+    price: 315,
+    rating: 4.90,
+    reviews: 167,
+    date: "May 8 – 13"
   }
 ];

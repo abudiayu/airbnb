@@ -1,8 +1,10 @@
 import { useState } from "react";
+import ListingModal from "./ListingModal";
 
 const PropertyCard = ({ listing, compact = false }) => {
   const [isFavorite, setIsFavorite] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const images = listing.images || [listing.image];
 
@@ -17,7 +19,8 @@ const PropertyCard = ({ listing, compact = false }) => {
   };
 
   return (
-    <div className="group cursor-pointer">
+    <>
+      <div className="group cursor-pointer" onClick={() => setIsModalOpen(true)}>
       {/* Image Container */}
       <div className={`relative rounded-xl overflow-hidden mb-3 bg-gray-100 ${
         compact ? "aspect-[4/3]" : "aspect-square"
@@ -29,8 +32,8 @@ const PropertyCard = ({ listing, compact = false }) => {
         />
         
         {/* Guest Favorite Badge */}
-        {listing.isSuperhost && !compact && (
-          <div className="absolute top-3 left-3 bg-white px-3 py-1 rounded-full shadow-md">
+        {listing.isSuperhost && (
+          <div className="absolute top-3 left-3 bg-white px-2.5 py-1 rounded-full shadow-md">
             <span className="text-xs font-semibold text-gray-900">Guest favorite</span>
           </div>
         )}
@@ -126,6 +129,9 @@ const PropertyCard = ({ listing, compact = false }) => {
         </div>
       </div>
     </div>
+
+    <ListingModal listing={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+    </>
   );
 };
 
