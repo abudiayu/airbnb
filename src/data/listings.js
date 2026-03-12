@@ -7,7 +7,9 @@ export const listings = [
     images: [
       "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80",
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80"
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
+      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80"
     ],
     price: 450,
     rating: 4.95,
@@ -23,7 +25,10 @@ export const listings = [
     image: "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?w=800&q=80",
     images: [
       "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?w=800&q=80",
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80"
     ],
     price: 280,
     rating: 4.89,
@@ -38,7 +43,10 @@ export const listings = [
     image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
     images: [
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
-      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80"
+      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80",
+      "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80"
     ],
     price: 320,
     rating: 4.92,
@@ -54,7 +62,10 @@ export const listings = [
     image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
     images: [
       "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
-      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80"
+      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80",
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80"
     ],
     price: 520,
     rating: 4.98,
@@ -70,7 +81,10 @@ export const listings = [
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
     images: [
       "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
-      "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80"
+      "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80",
+      "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?w=800&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80"
     ],
     price: 380,
     rating: 4.87,
@@ -85,7 +99,10 @@ export const listings = [
     image: "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80",
     images: [
       "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80"
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
+      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80"
     ],
     price: 295,
     rating: 4.91,
@@ -100,7 +117,10 @@ export const listings = [
     image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
     images: [
       "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
-      "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80"
+      "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80"
     ],
     price: 680,
     rating: 4.96,
@@ -116,7 +136,10 @@ export const listings = [
     image: "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80",
     images: [
       "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80"
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80",
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80"
     ],
     price: 410,
     rating: 4.93,
@@ -129,6 +152,13 @@ export const listings = [
     title: "Penthouse Suite",
     location: "Miami, Florida",
     image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80",
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80"
+    ],
     price: 550,
     rating: 4.94,
     reviews: 189,
@@ -141,6 +171,13 @@ export const listings = [
     title: "Rustic Log Cabin",
     location: "Montana",
     image: "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?w=800&q=80",
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80"
+    ],
     price: 240,
     rating: 4.88,
     reviews: 76,
@@ -152,6 +189,13 @@ export const listings = [
     title: "Seaside Apartment",
     location: "San Diego, California",
     image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
+      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80"
+    ],
     price: 390,
     rating: 4.90,
     reviews: 143,
@@ -163,6 +207,13 @@ export const listings = [
     title: "Urban Studio",
     location: "Chicago, Illinois",
     image: "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80",
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80"
+    ],
     price: 180,
     rating: 4.85,
     reviews: 92,

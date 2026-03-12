@@ -105,9 +105,9 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
         {/* Title */}
         <h1 className="text-2xl font-semibold text-gray-900 mb-2">{listing.title}</h1>
         
-        {/* Image Gallery - Updated Layout */}
+        {/* Image Gallery - 1 large left, 4 small right layout */}
         <div className="grid grid-cols-2 gap-2 rounded-xl overflow-hidden mb-8 h-[400px] relative">
-          {/* Left: Main Image */}
+          {/* Left: Main large image */}
           <div className="cursor-pointer">
             <img
               src={images[0]}
