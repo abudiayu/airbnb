@@ -1002,3 +1002,43 @@ export const milanListings = [
     date: "May 8 – 13"
   }
 ];
+
+
+// Collections array for routing
+export const collections = [
+  {
+    id: "featured-hotels-paris",
+    title: "Featured hotels in Paris",
+    listings: featuredHotels
+  },
+  {
+    id: "london-listings",
+    title: "Available next month in London",
+    listings: londonListings
+  },
+  {
+    id: "rome-listings",
+    title: "Stay in Rome",
+    listings: romeListings
+  },
+  {
+    id: "dubai-listings",
+    title: "Available next month in Dubai",
+    listings: dubaiListings
+  },
+  {
+    id: "budapest-listings",
+    title: "Stay in Budapest",
+    listings: budapestListings
+  },
+  {
+    id: "cape-town-listings",
+    title: "Popular homes in Cape Town",
+    listings: capeTownListings
+  },
+  {
+    id: "milan-listings",
+    title: "Check out homes in Milan",
+    listings: milanListings
+  }
+];

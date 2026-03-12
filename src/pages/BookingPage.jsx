@@ -104,7 +104,7 @@ const BookingPage = () => {
                 onClick={() => setShowLoginModal(true)}
                 className="w-full mt-6 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold py-3 rounded-lg hover:from-rose-600 hover:to-pink-600 transition-all"
               >
-                Continue
+                Next
               </button>
             </div>
 

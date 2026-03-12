@@ -18,6 +18,7 @@ const Listings = () => {
       <HorizontalListings
         title="Featured hotels in Paris"
         listings={featuredHotels}
+        collectionId="featured-hotels-paris"
         showSeeAll={true}
       />
 
@@ -25,6 +26,7 @@ const Listings = () => {
       <HorizontalListings
         title="Available next month in London"
         listings={londonListings}
+        collectionId="london-listings"
         showSeeAll={true}
       />
 
@@ -32,6 +34,7 @@ const Listings = () => {
       <HorizontalListings
         title="Stay in Rome"
         listings={romeListings}
+        collectionId="rome-listings"
         showSeeAll={true}
       />
 
@@ -39,6 +42,7 @@ const Listings = () => {
       <HorizontalListings
         title="Available next month in Dubai"
         listings={dubaiListings}
+        collectionId="dubai-listings"
         showSeeAll={true}
       />
 
@@ -46,6 +50,7 @@ const Listings = () => {
       <HorizontalListings
         title="Stay in Budapest"
         listings={budapestListings}
+        collectionId="budapest-listings"
         showSeeAll={true}
       />
 
@@ -53,6 +58,7 @@ const Listings = () => {
       <HorizontalListings
         title="Popular homes in Cape Town"
         listings={capeTownListings}
+        collectionId="cape-town-listings"
         showSeeAll={true}
       />
 
@@ -60,6 +66,7 @@ const Listings = () => {
       <HorizontalListings
         title="Check out homes in Milan"
         listings={milanListings}
+        collectionId="milan-listings"
         showSeeAll={true}
       />
 
@@ -67,6 +74,7 @@ const Listings = () => {
       <HorizontalListings
         title="Popular homes in Paris"
         listings={listings}
+        collectionId="popular-homes-paris"
         showSeeAll={true}
       />
 

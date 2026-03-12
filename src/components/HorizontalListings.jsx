@@ -1,15 +1,27 @@
+import { useNavigate } from "react-router-dom";
 import PropertyCard from "./PropertyCard";
 
-const HorizontalListings = ({ title, listings, showSeeAll = true }) => {
+const HorizontalListings = ({ title, listings, collectionId, showSeeAll = true }) => {
+  const navigate = useNavigate();
+
+  const handleNavigateToCollection = () => {
+    if (collectionId) {
+      navigate(`/collection/${collectionId}`);
+    }
+  };
+
   return (
     <div className="w-full py-8">
       {/* Outer Section - Full Width */}
       <div className="max-w-[2520px] mx-auto">
         {/* Section Title */}
         <div className="px-10 sm:px-12 lg:px-16 mb-6">
-          <div className="flex items-center gap-2">
+          <div 
+            className="flex items-center gap-2 cursor-pointer hover:opacity-70 transition-opacity w-fit"
+            onClick={handleNavigateToCollection}
+          >
             <h2 className="text-2xl font-semibold text-gray-900">{title}</h2>
-            <div className="p-1.5 bg-gray-200 rounded-full">
+            <div className="p-1.5 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors">
               <svg
                 className="w-3 h-3 text-gray-900"
                 fill="none"
