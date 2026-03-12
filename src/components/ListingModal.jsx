@@ -512,7 +512,8 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
                       Response rate: 100%<br />
                       Responds within an hour
                     </p>
-                    <button className="w-full border border-gray-900 rounded-lg py-3 font-semibold hover:bg-gray-50 transition-colors">
+                    <button 
+                      className="w-full border border-gray-900 rounded-lg py-3 font-semibold hover:bg-gray-50 transition-colors">
                       Message host
                     </button>
                   </div>
