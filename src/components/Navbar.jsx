@@ -4,6 +4,7 @@ import LocationPopup from "./LocationPopup";
 import DatePopup from "./DatePopup";
 import GuestPopup from "./GuestPopup";
 import LanguagePopup from "./LanguagePopup";
+import AirLogo from "../assets/Airbnb-Logo.png"
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -78,15 +79,17 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-white border-b border-gray-200">
-      <div className="max-w-[2520px] mx-auto px-4 sm:px-6 lg:px-10">
+    <>
+      {/* Desktop Navbar */}
+      <nav className="hidden md:block sticky top-0 z-50 bg-white border-b border-gray-200">
+        <div className="max-w-[2520px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Main Navbar - Fixed Height */}
         <div className="flex items-center justify-between h-20">
           {/* Left: Logo */}
           <div className="flex-shrink-0">
             <a href="/" className="flex items-center gap-2">
               <img 
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7RtiAMKTwBe7WLLasZ1w7M7W9LD3PQF_p4g&s" 
+                src={AirLogo}
                 alt="Airbnb Logo" 
                 className="h-25 w-auto object-contain"
               />
@@ -138,13 +141,15 @@ const Navbar = () => {
                     activeTab === "experiences" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
                   }`}
                 >
-                  <img 
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJTWgTyR-TVF_Nmpqetaq_Uxlyob1_M9eO_w&s" 
-                    alt="Experiences" 
-                    className="w-10 h-10 object-contain transition-transform hover:scale-110"
-                  />
+                  <div className="relative inline-block">
+                    <img 
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJTWgTyR-TVF_Nmpqetaq_Uxlyob1_M9eO_w&s" 
+                      alt="Experiences" 
+                      className="w-10 h-10 object-contain transition-transform hover:scale-110"
+                    />
+                    <span className="absolute -top-2 -right-10 bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap">NEW</span>
+                  </div>
                   Experiences
-                  <span className="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">NEW</span>
                   {activeTab === "experiences" && (
                     <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
                   )}
@@ -156,13 +161,15 @@ const Navbar = () => {
                     activeTab === "services" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
                   }`}
                 >
-                  <img 
-                    src="https://www.shutterstock.com/image-vector/classic-restaurant-serving-cloche-icon-600w-2708870087.jpg" 
-                    alt="Services" 
-                    className="w-10 h-10 object-contain transition-transform hover:scale-110"
-                  />
+                  <div className="relative inline-block">
+                    <img 
+                      src="https://www.shutterstock.com/image-vector/classic-restaurant-serving-cloche-icon-600w-2708870087.jpg" 
+                      alt="Services" 
+                      className="w-10 h-10 object-contain transition-transform hover:scale-110"
+                    />
+                    <span className="absolute -top-2 -right-10 bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap">NEW</span>
+                  </div>
                   Services
-                  <span className="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">NEW</span>
                   {activeTab === "services" && (
                     <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
                   )}
@@ -331,6 +338,116 @@ const Navbar = () => {
       {/* Language Popup */}
       <LanguagePopup isOpen={isLanguagePopupOpen} onClose={() => setIsLanguagePopupOpen(false)} />
     </nav>
+
+    {/* Mobile Navbar */}
+    <nav className="md:hidden sticky top-0 z-50 bg-white">
+      {/* Top Section with Search Bar */}
+      <div className="px-4 pt-4 pb-3">
+        {/* Search Bar */}
+        <button className="w-full bg-white border border-gray-300 rounded-full px-4 py-3 shadow-md flex items-center gap-3 hover:shadow-lg transition-shadow">
+          <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <span className="text-gray-900 font-medium">Start your search</span>
+        </button>
+      </div>
+
+      {/* Main Tabs Section - Homes, Experiences, Services */}
+      <div className="flex items-center justify-around px-4 pb-3 border-b border-gray-200">
+        {/* Homes */}
+        <button 
+          onClick={() => setActiveTab("homes")}
+          className={`flex flex-col items-center gap-2 py-2 border-b-2 transition-all ${
+            activeTab === "homes" ? "border-gray-900" : "border-transparent"
+          }`}
+        >
+          <img 
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpwhCz5H_rfR54IqWI9UP07H19DKjUWaJn5Q&s" 
+            alt="Homes" 
+            className="w-7 h-7 object-contain"
+          />
+          <span className={`text-xs font-medium ${
+            activeTab === "homes" ? "text-gray-900 font-semibold" : "text-gray-600"
+          }`}>
+            Homes
+          </span>
+        </button>
+
+        {/* Experiences */}
+        <button 
+          onClick={() => setActiveTab("experiences")}
+          className={`flex flex-col items-center gap-2 py-2 relative border-b-2 transition-all ${
+            activeTab === "experiences" ? "border-gray-900" : "border-transparent"
+          }`}
+        >
+          <div className="relative inline-block">
+            <img 
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJTWgTyR-TVF_Nmpqetaq_Uxlyob1_M9eO_w&s" 
+              alt="Experiences" 
+              className="w-7 h-7 object-contain"
+            />
+            <span className="absolute -top-2 -right-8 bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap">NEW</span>
+          </div>
+          <span className={`text-xs font-medium ${
+            activeTab === "experiences" ? "text-gray-900 font-semibold" : "text-gray-600"
+          }`}>
+            Experiences
+          </span>
+        </button>
+
+        {/* Services */}
+        <button 
+          onClick={() => setActiveTab("services")}
+          className={`flex flex-col items-center gap-2 py-2 relative border-b-2 transition-all ${
+            activeTab === "services" ? "border-gray-900" : "border-transparent"
+          }`}
+        >
+          <div className="relative inline-block">
+            <img 
+              src="https://www.shutterstock.com/image-vector/classic-restaurant-serving-cloche-icon-600w-2708870087.jpg" 
+              alt="Services" 
+              className="w-7 h-7 object-contain"
+            />
+            <span className="absolute -top-2 -right-8 bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap">NEW</span>
+          </div>
+          <span className={`text-xs font-medium ${
+            activeTab === "services" ? "text-gray-900 font-semibold" : "text-gray-600"
+          }`}>
+            Services
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    {/* Mobile Bottom Navigation */}
+    <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50">
+      <div className="flex items-center justify-around py-3">
+        {/* Search */}
+        <button className="flex flex-col items-center gap-1">
+          <svg className="w-6 h-6 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <span className="text-[10px] font-medium text-rose-500">Search</span>
+        </button>
+
+        {/* Favorites */}
+        <button className="flex flex-col items-center gap-1">
+          <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span className="text-[10px] font-medium text-gray-500">Favorites</span>
+        </button>
+
+        {/* Profile */}
+        <button className="flex flex-col items-center gap-1">
+          <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span className="text-[10px] font-medium text-gray-500">Profile</span>
+        </button>
+      </div>
+    </div>
+    </>
   );
 };
 

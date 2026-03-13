@@ -1,59 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 const LanguagePopup = ({ isOpen, onClose }) => {
   const [activeTab, setActiveTab] = useState("language");
   const [translationEnabled, setTranslationEnabled] = useState(true);
-  const [isGoogleTranslateReady, setIsGoogleTranslateReady] = useState(false);
-
-  useEffect(() => {
-    // Check if Google Translate is ready
-    const checkGoogleTranslate = setInterval(() => {
-      const selectElement = document.querySelector('.goog-te-combo');
-      if (selectElement) {
-        setIsGoogleTranslateReady(true);
-        clearInterval(checkGoogleTranslate);
-      }
-    }, 100);
-
-    // Hide the default Google Translate widget
-    const style = document.createElement('style');
-    style.innerHTML = `
-      #google_translate_element {
-        display: none !important;
-      }
-      .goog-te-banner-frame {
-        display: none !important;
-      }
-      body {
-        top: 0 !important;
-      }
-      .skiptranslate {
-        display: none !important;
-      }
-    `;
-    document.head.appendChild(style);
-    
-    return () => {
-      clearInterval(checkGoogleTranslate);
-      document.head.removeChild(style);
-    };
-  }, []);
-
-  const handleLanguageSelect = (languageCode) => {
-    // Wait a bit if Google Translate isn't ready yet
-    const attemptTranslation = () => {
-      const selectElement = document.querySelector('.goog-te-combo');
-      if (selectElement) {
-        selectElement.value = languageCode;
-        selectElement.dispatchEvent(new Event('change'));
-        setTimeout(() => onClose(), 300);
-      } else {
-        // Retry after a short delay
-        setTimeout(attemptTranslation, 200);
-      }
-    };
-    attemptTranslation();
-  };
 
   if (!isOpen) return null;
 
@@ -98,9 +47,6 @@ const LanguagePopup = ({ isOpen, onClose }) => {
 
   return (
     <>
-      {/* Hidden Google Translate Element */}
-      <div id="google_translate_element" style={{ display: 'none' }}></div>
-      
       <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden animate-fadeIn">
           {/* Header */}
@@ -180,7 +126,7 @@ const LanguagePopup = ({ isOpen, onClose }) => {
                     {suggestedLanguages.map((item, index) => (
                       <button
                         key={index}
-                        onClick={() => handleLanguageSelect(item.code)}
+                        onClick={onClose}
                         className="text-left p-3 rounded-lg border border-gray-300 hover:border-gray-900 hover:bg-gray-50 transition-all cursor-pointer"
                       >
                         <div className="font-medium text-gray-900">{item.language}</div>
@@ -197,7 +143,7 @@ const LanguagePopup = ({ isOpen, onClose }) => {
                     {allLanguages.map((item, index) => (
                       <button
                         key={index}
-                        onClick={() => handleLanguageSelect(item.code)}
+                        onClick={onClose}
                         className="text-left p-3 rounded-lg hover:bg-gray-100 transition-all cursor-pointer"
                       >
                         <div className="font-medium text-gray-900">{item.language}</div>

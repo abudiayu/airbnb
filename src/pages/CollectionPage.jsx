@@ -37,21 +37,30 @@ const CollectionPage = () => {
   const mapUrl = mapUrls[collectionId] || mapUrls["featured-hotels-paris"];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white flex flex-col">
       <Navbar />
       
-      <div className="mt-20">
-        {/* Main Content - Split Layout */}
-        <div className="flex h-[calc(100vh-80px)]">
-          {/* Left Side - Listings Grid (Scrollable) */}
-          <div className="w-1/2 overflow-y-auto px-6 sm:px-10 lg:px-16 py-8">
+      <div className="mt-20 flex-1">
+        {/* Main Content - Responsive Layout */}
+        <div className="flex flex-col lg:flex-row min-h-[calc(100vh-80px)]">
+          {/* Listings Grid (Full width on mobile, half on desktop) */}
+          <div className="w-full lg:w-1/2 overflow-y-auto px-4 sm:px-6 lg:px-10 xl:px-16 py-6 lg:py-8 scrollbar-hide">
+            <style jsx>{`
+              .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+              }
+              .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+              }
+            `}</style>
             <div className="max-w-[900px]">
               {/* Title */}
-              <h1 className="text-2xl font-semibold mb-2">{collection.title}</h1>
-              <p className="text-gray-600 mb-8">{collection.listings.length} stays</p>
+              <h1 className="text-xl sm:text-2xl font-semibold mb-2">{collection.title}</h1>
+              <p className="text-gray-600 mb-6 sm:mb-8">{collection.listings.length} stays</p>
 
-              {/* Listings Grid - 2 columns with smaller cards */}
-              <div className="grid grid-cols-2 gap-4">
+              {/* Listings Grid - 1 column on mobile, 2 on tablet+ */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-12">
                 {collection.listings.map((listing) => (
                   <div key={listing.id} className="cursor-pointer" onClick={() => setSelectedListing(listing)}>
                     <div className="relative aspect-square rounded-xl overflow-hidden mb-3">
@@ -61,7 +70,7 @@ const CollectionPage = () => {
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                       />
                       <button className="absolute top-3 right-3 p-2 hover:scale-110 transition-transform">
-                        <svg className="w-5 h-5 fill-none stroke-white stroke-2" viewBox="0 0 24 24">
+                        <svg className="w-6 h-6 sm:w-5 sm:h-5 fill-none stroke-white stroke-2" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                         </svg>
                       </button>
@@ -79,11 +88,11 @@ const CollectionPage = () => {
                         <span className="text-sm font-semibold">{listing.rating}</span>
                         <span className="text-sm text-gray-600">({listing.reviews})</span>
                       </div>
-                      <h3 className="font-semibold text-sm mb-1 line-clamp-1">{listing.title}</h3>
+                      <h3 className="font-semibold text-sm sm:text-base mb-1 line-clamp-1">{listing.title}</h3>
                       <p className="text-sm text-gray-600 line-clamp-1">{listing.location}</p>
                       <p className="text-sm text-gray-600">{listing.date}</p>
                       <p className="mt-1">
-                        <span className="font-semibold text-sm">${listing.price}</span>
+                        <span className="font-semibold text-sm sm:text-base">${listing.price}</span>
                         <span className="text-sm text-gray-600"> night</span>
                       </p>
                     </div>
@@ -93,8 +102,8 @@ const CollectionPage = () => {
             </div>
           </div>
 
-          {/* Right Side - Map (Fixed) */}
-          <div className="w-1/2 sticky top-0 h-full p-8">
+          {/* Map (Hidden on mobile, visible on desktop) */}
+          <div className="hidden lg:block lg:w-1/2 sticky top-0 h-[calc(100vh-80px)] p-8">
             <iframe
               src={mapUrl}
               width="100%"
@@ -107,6 +116,9 @@ const CollectionPage = () => {
             ></iframe>
           </div>
         </div>
+
+        {/* Footer - Full Width Below Both Columns */}
+        <Footer />
       </div>
 
       {/* Listing Detail Modal */}

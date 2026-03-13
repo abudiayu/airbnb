@@ -1,7 +1,32 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const LoginModal = ({ isOpen, onClose }) => {
+  const navigate = useNavigate();
   const [phoneOrEmail, setPhoneOrEmail] = useState("");
+  const [error, setError] = useState("");
+
+  const handleContinue = () => {
+    // Validate input
+    if (!phoneOrEmail.trim()) {
+      setError("Please enter your phone number or email");
+      return;
+    }
+
+    // Simple validation for email or phone
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+    
+    if (!emailRegex.test(phoneOrEmail) && !phoneRegex.test(phoneOrEmail)) {
+      setError("Please enter a valid phone number or email");
+      return;
+    }
+
+    // Clear error and redirect to home page
+    setError("");
+    onClose();
+    navigate("/");
+  };
 
   if (!isOpen) return null;
 
@@ -39,14 +64,27 @@ const LoginModal = ({ isOpen, onClose }) => {
             <input
               type="text"
               value={phoneOrEmail}
-              onChange={(e) => setPhoneOrEmail(e.target.value)}
+              onChange={(e) => {
+                setPhoneOrEmail(e.target.value);
+                setError(""); // Clear error when user types
+              }}
               placeholder="Phone number or email"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 transition-all text-base"
+              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 transition-all text-base ${
+                error 
+                  ? "border-red-500 focus:ring-red-500" 
+                  : "border-gray-300 focus:ring-gray-900"
+              }`}
             />
+            {error && (
+              <p className="text-red-500 text-sm mt-2">{error}</p>
+            )}
           </div>
 
           {/* Continue Button */}
-          <button className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold py-3 rounded-lg hover:from-rose-600 hover:to-pink-600 transition-all mb-4">
+          <button 
+            onClick={handleContinue}
+            className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold py-3 rounded-lg hover:from-rose-600 hover:to-pink-600 transition-all mb-4 cursor-pointer"
+          >
             Continue
           </button>
 
@@ -63,7 +101,13 @@ const LoginModal = ({ isOpen, onClose }) => {
           {/* Social Login Icons */}
           <div className="flex justify-center gap-4">
             {/* Google */}
-            <button className="p-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+            <button 
+              onClick={() => {
+                onClose();
+                navigate("/");
+              }}
+              className="p-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all"
+            >
               <svg className="w-6 h-6" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -73,7 +117,13 @@ const LoginModal = ({ isOpen, onClose }) => {
             </button>
 
             {/* Apple */}
-            <button className="p-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+            <button 
+              onClick={() => {
+                onClose();
+                navigate("/");
+              }}
+              className="p-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all"
+            >
               <svg className="w-6 h-6" viewBox="0 0 24 24">
                 <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" fill="currentColor"/>
               </svg>

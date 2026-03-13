@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import BookingCalendar from "./BookingCalendar";
 
 const ListingModal = ({ listing, isOpen, onClose }) => {
+  const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState("photos");
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [checkInDate, setCheckInDate] = useState(new Date(2026, 2, 13)); // March 13, 2026
@@ -11,6 +13,17 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
   const [guests, setGuests] = useState(1);
   const [showGuestDropdown, setShowGuestDropdown] = useState(false);
   const guestDropdownRef = useRef(null);
+
+  const handleReserve = () => {
+    navigate(`/book/${listing.id}`, {
+      state: {
+        listing,
+        checkInDate,
+        checkOutDate,
+        guests
+      }
+    });
+  };
 
   useEffect(() => {
     if (isOpen) {
@@ -223,14 +236,89 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
               </p>
             </div>
 
-            {/* Where you'll sleep */}
+            {/* Select Dates - Availability Calendar */}
             <div className="py-8 border-b border-gray-200">
-              <h2 className="text-xl font-semibold mb-6">Where you'll sleep</h2>
-              <div className="border border-gray-300 rounded-xl p-6 inline-block">
-                <div className="text-3xl mb-3">🛏️</div>
-                <h3 className="font-semibold mb-1">Bedroom</h3>
-                <p className="text-sm text-gray-600">1 queen bed</p>
+              <div className="mb-6">
+                <h2 className="text-2xl font-semibold mb-1">
+                  {nights > 0 ? `${nights} ${nights === 1 ? 'night' : 'nights'} in ${listing.location.split(',')[0]}` : "Select dates"}
+                </h2>
+                {checkInDate && checkOutDate && (
+                  <p className="text-gray-600">
+                    {checkInDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} - {checkOutDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                  </p>
+                )}
               </div>
+              
+              {/* Inline Calendar - Two Months Side by Side */}
+              <div className="grid grid-cols-2 gap-8 mb-4">
+                {[0, 1].map((monthOffset) => {
+                  const displayMonth = new Date(checkInDate.getFullYear(), checkInDate.getMonth() + monthOffset);
+                  const year = displayMonth.getFullYear();
+                  const month = displayMonth.getMonth();
+                  const firstDay = new Date(year, month, 1);
+                  const lastDay = new Date(year, month + 1, 0);
+                  const daysInMonth = lastDay.getDate();
+                  const startingDayOfWeek = firstDay.getDay();
+                  const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+                  const daysOfWeek = ["S", "M", "T", "W", "T", "F", "S"];
+
+                  const days = [];
+                  for (let i = 0; i < startingDayOfWeek; i++) {
+                    days.push(null);
+                  }
+                  for (let day = 1; day <= daysInMonth; day++) {
+                    days.push(new Date(year, month, day));
+                  }
+
+                  const isDateInRange = (date) => {
+                    if (!date || !checkInDate || !checkOutDate) return false;
+                    return date > checkInDate && date < checkOutDate;
+                  };
+
+                  const isDateSelected = (date) => {
+                    if (!date) return false;
+                    return (checkInDate && date.getTime() === checkInDate.getTime()) || 
+                           (checkOutDate && date.getTime() === checkOutDate.getTime());
+                  };
+
+                  return (
+                    <div key={monthOffset}>
+                      <h3 className="font-semibold mb-4 text-center">{monthNames[month]} {year}</h3>
+                      <div className="grid grid-cols-7 gap-1 mb-2">
+                        {daysOfWeek.map((day, i) => (
+                          <div key={i} className="text-center text-xs font-semibold text-gray-600 py-2">{day}</div>
+                        ))}
+                      </div>
+                      <div className="grid grid-cols-7 gap-1">
+                        {days.map((date, i) => (
+                          <button
+                            key={i}
+                            disabled={!date}
+                            className={`aspect-square flex items-center justify-center text-sm rounded-full transition-colors ${
+                              !date ? "invisible" :
+                              isDateSelected(date) ? "bg-gray-900 text-white font-semibold" :
+                              isDateInRange(date) ? "bg-gray-100" :
+                              "hover:border-2 hover:border-gray-900"
+                            }`}
+                          >
+                            {date ? date.getDate() : ""}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <button 
+                onClick={() => {
+                  setCheckInDate(null);
+                  setCheckOutDate(null);
+                }}
+                className="text-sm font-semibold underline hover:text-gray-600 transition-colors"
+              >
+                Clear dates
+              </button>
             </div>
 
             {/* Amenities */}
@@ -613,7 +701,10 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
                 </div>
               </div>
 
-              <button className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold py-3 rounded-lg hover:from-rose-600 hover:to-pink-600 transition-all mb-4">
+              <button 
+                onClick={handleReserve}
+                className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold py-3 rounded-lg hover:from-rose-600 hover:to-pink-600 transition-all mb-4"
+              >
                 Reserve
               </button>
 

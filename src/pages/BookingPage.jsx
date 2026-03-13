@@ -64,10 +64,10 @@ const BookingPage = () => {
           {/* Left Column - Booking Form */}
           <div className="space-y-8">
             {/* Payment Options */}
-            <div className="pb-8">
-              <h2 className="text-xl font-semibold mb-6">1. Choose when to pay</h2>
+            <div className="pb-8 shadow-md rounded-lg">
+              <h2 className="p-4 text-xl font-semibold mb-6">1. Choose when to pay</h2>
               
-              <div className="space-y-3">
+              <div className="p-4 space-y-3">
                 <label className="flex items-start gap-4 p-4 border-2 border-gray-900 rounded-xl cursor-pointer">
                   <input
                     type="radio"
@@ -102,7 +102,7 @@ const BookingPage = () => {
 
               <button 
                 onClick={() => setShowLoginModal(true)}
-                className="w-full mt-6 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold py-3 rounded-lg hover:from-rose-600 hover:to-pink-600 transition-all"
+                className="p-6 pl-7 pr-7 ml-85 mt-6 bg-gray-800 text-white font-semibold py-3 rounded-lg hover:bg-black  transition-all cursor-pointer"
               >
                 Next
               </button>
