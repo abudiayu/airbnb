@@ -158,8 +158,7 @@ export const experiences = [
     description: "Find inner peace with yoga and meditation in a serene Balinese setting. All levels welcome.",
     included: ["Yoga mat", "Refreshments", "Guided meditation", "Wellness tips"],
     languages: ["English", "Indonesian"]
-  }
-];
+  },
   {
     id: 9,
     title: "Scuba Diving Adventure",
@@ -399,8 +398,7 @@ export const experiences = [
     description: "Fly over the Swiss Alps with an experienced pilot. Experience the thrill of paragliding with stunning mountain views.",
     included: ["Tandem flight", "Safety equipment", "Photos and video", "Transportation"],
     languages: ["English", "German", "French"]
-  }
-];
+  },
   {
     id: 21,
     title: "Cocktail Mixology Class",

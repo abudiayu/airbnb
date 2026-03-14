@@ -1,10 +1,14 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import LocationPopup from "./LocationPopup";
 import DatePopup from "./DatePopup";
 import GuestPopup from "./GuestPopup";
 import LanguagePopup from "./LanguagePopup";
 import AirLogo from "../assets/Airbnb-Logo.png"
+import { Link } from "react-router-dom";
+import HomeIcon from "../assets/images-removebg-preview.png"
+import ServiceIcon from "../assets/images__1_-removebg-preview.png"
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -17,6 +21,7 @@ const Navbar = () => {
   const [dateRange, setDateRange] = useState({ checkIn: null, checkOut: null });
   const [guests, setGuests] = useState({ adults: 0, children: 0, infants: 0, pets: 0 });
   
+  const navigate = useNavigate();
   const searchRef = useRef(null);
 
   useEffect(() => {
@@ -87,13 +92,13 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Left: Logo */}
           <div className="flex-shrink-0">
-            <a href="/" className="flex items-center gap-2">
+            <Link to="/" className="flex items-center gap-2">
               <img 
                 src={AirLogo}
                 alt="Airbnb Logo" 
                 className="h-25 w-auto object-contain"
               />
-            </a>
+            </Link>
           </div>
 
           {/* Center: Search Bar or Navigation Tabs */}
@@ -119,15 +124,15 @@ const Navbar = () => {
               /* Navigation Tabs */
               <div className="flex items-center gap-6 transition-all duration-300 ease-in-out">
                 <button
-                  onClick={() => setActiveTab("homes")}
-                  className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold transition-all relative hover:scale-105 ${
+                  onClick={() => { setActiveTab("homes"); navigate("/"); }}
+                  className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold relative ${
                     activeTab === "homes" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
                   }`}
                 >
                   <img 
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpwhCz5H_rfR54IqWI9UP07H19DKjUWaJn5Q&s" 
+                    src={HomeIcon}
                     alt="Homes" 
-                    className="w-10 h-10 object-contain transition-transform hover:scale-110"
+                    className="w-10 h-10 object-contain transition-transform hover:scale-150"
                   />
                   Homes
                   {activeTab === "homes" && (
@@ -136,8 +141,8 @@ const Navbar = () => {
                 </button>
 
                 <button
-                  onClick={() => setActiveTab("experiences")}
-                  className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold transition-all relative hover:scale-105 ${
+                  onClick={() => { setActiveTab("experiences"); navigate("/experiences"); }}
+                  className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold relative ${
                     activeTab === "experiences" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
                   }`}
                 >
@@ -156,16 +161,16 @@ const Navbar = () => {
                 </button>
 
                 <button
-                  onClick={() => setActiveTab("services")}
-                  className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold transition-all relative hover:scale-105 ${
+                  onClick={() => { setActiveTab("services"); navigate("/services"); }}
+                  className={`flex items-center gap-2 px-3 py-2.5 text-sm font-semibold relative ${
                     activeTab === "services" ? "text-gray-900" : "text-gray-500 hover:text-gray-900"
                   }`}
                 >
                   <div className="relative inline-block">
                     <img 
-                      src="https://www.shutterstock.com/image-vector/classic-restaurant-serving-cloche-icon-600w-2708870087.jpg" 
+                      src={ServiceIcon} 
                       alt="Services" 
-                      className="w-10 h-10 object-contain transition-transform hover:scale-110"
+                      className="w-15 h-15 object-contain transition-transform hover:scale-130"
                     />
                     <span className="absolute -top-2 -right-10 bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap">NEW</span>
                   </div>
@@ -356,13 +361,13 @@ const Navbar = () => {
       <div className="flex items-center justify-around px-4 pb-3 border-b border-gray-200">
         {/* Homes */}
         <button 
-          onClick={() => setActiveTab("homes")}
+          onClick={() => { setActiveTab("homes"); navigate("/"); }}
           className={`flex flex-col items-center gap-2 py-2 border-b-2 transition-all ${
             activeTab === "homes" ? "border-gray-900" : "border-transparent"
           }`}
         >
           <img 
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpwhCz5H_rfR54IqWI9UP07H19DKjUWaJn5Q&s" 
+            src={HomeIcon} 
             alt="Homes" 
             className="w-7 h-7 object-contain"
           />
@@ -375,7 +380,7 @@ const Navbar = () => {
 
         {/* Experiences */}
         <button 
-          onClick={() => setActiveTab("experiences")}
+          onClick={() => { setActiveTab("experiences"); navigate("/experiences"); }}
           className={`flex flex-col items-center gap-2 py-2 relative border-b-2 transition-all ${
             activeTab === "experiences" ? "border-gray-900" : "border-transparent"
           }`}
@@ -397,14 +402,14 @@ const Navbar = () => {
 
         {/* Services */}
         <button 
-          onClick={() => setActiveTab("services")}
+          onClick={() => { setActiveTab("services"); navigate("/services"); }}
           className={`flex flex-col items-center gap-2 py-2 relative border-b-2 transition-all ${
             activeTab === "services" ? "border-gray-900" : "border-transparent"
           }`}
         >
           <div className="relative inline-block">
             <img 
-              src="https://www.shutterstock.com/image-vector/classic-restaurant-serving-cloche-icon-600w-2708870087.jpg" 
+              src={ServiceIcon}
               alt="Services" 
               className="w-7 h-7 object-contain"
             />

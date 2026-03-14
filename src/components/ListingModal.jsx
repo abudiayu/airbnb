@@ -118,30 +118,20 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
         {/* Title */}
         <h1 className="text-2xl font-semibold text-gray-900 mb-2">{listing.title}</h1>
         
-        {/* Image Gallery - 1 large left, 4 small right layout */}
-        <div className="grid grid-cols-2 gap-2 rounded-xl overflow-hidden mb-8 h-[400px] relative">
-          {/* Left: Main large image */}
-          <div className="cursor-pointer">
-            <img
-              src={images[0]}
-              alt="Main"
-              className="w-full h-full object-cover hover:brightness-90 transition-all"
-            />
-          </div>
-          
-          {/* Right: 4 smaller images in 2x2 grid */}
-          <div className="grid grid-cols-2 grid-rows-2 gap-2">
-            {images.slice(1, 5).map((img, index) => (
-              <div key={index} className="cursor-pointer">
+        {/* Image Gallery - 2×2 equal grid (left col stacked, right col stacked) */}
+        <div className="relative rounded-xl overflow-hidden mb-8 h-[400px]">
+          <div className="grid grid-cols-2 grid-rows-2 gap-2 h-full">
+            {images.slice(0, 4).map((img, index) => (
+              <div key={index} className="cursor-pointer overflow-hidden">
                 <img
                   src={img}
-                  alt={`Gallery ${index + 2}`}
+                  alt={`Gallery ${index + 1}`}
                   className="w-full h-full object-cover hover:brightness-90 transition-all"
                 />
               </div>
             ))}
           </div>
-          
+
           <button className="absolute bottom-4 right-4 bg-white px-4 py-2 rounded-lg border border-gray-900 font-semibold text-sm hover:bg-gray-50 transition-colors flex items-center gap-2">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
@@ -741,8 +731,23 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
         </div>
       </div>
 
-      {/* Footer - Always Visible */}
-      <Footer />
+      {/* Airbnb Originals footer */}
+      <div className="bg-[#f0ede8] py-16 px-6 text-center">
+        <div className="max-w-sm mx-auto">
+          <div className="text-6xl mb-6">🪶</div>
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">
+            Airbnb Originals are<br />designed for Airbnb
+          </h2>
+          <p className="text-sm text-gray-700 mb-8">
+            Airbnb Originals are vetted for quality and hosted by the world's most interesting people.{" "}
+            <a href="#" className="underline font-medium hover:text-gray-900">Learn more</a>
+          </p>
+        </div>
+        <p className="text-sm text-gray-600 mt-8">
+          See an issue?{" "}
+          <a href="#" className="underline font-medium hover:text-gray-900">Report this listing</a>
+        </p>
+      </div>
 
       {/* Booking Calendar Modal */}
       <BookingCalendar

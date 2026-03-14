@@ -19,6 +19,8 @@ import CommunityForum from "./pages/footer/CommunityForum";
 import Newsroom from "./pages/footer/Newsroom";
 import NewFeatures from "./pages/footer/NewFeatures";
 import Investors from "./pages/footer/Investors";
+import Experiences from "./pages/Experiences";
+import Services from "./pages/Services";
 import "./App.css";
 
 function App() {
@@ -45,6 +47,8 @@ function App() {
         <Route path="/newsroom" element={<Newsroom />} />
         <Route path="/new-features" element={<NewFeatures />} />
         <Route path="/investors" element={<Investors />} />
+        <Route path="/experiences" element={<Experiences />} />
+        <Route path="/services" element={<Services />} />
       </Routes>
     </Router>
   );

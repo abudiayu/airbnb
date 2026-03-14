@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import PropertyCard from "./PropertyCard";
 
-const HorizontalListings = ({ title, listings, collectionId, showSeeAll = true }) => {
+const HorizontalListings = ({ title, listings, collectionId, showSeeAll = true, modalType = "listing" }) => {
   const navigate = useNavigate();
 
   const handleNavigateToCollection = () => {
@@ -50,7 +50,7 @@ const HorizontalListings = ({ title, listings, collectionId, showSeeAll = true }
                   key={listing.id}
                   className="flex-none flex-shrink-0 w-[130px] sm:w-[140px] md:w-[150px] lg:w-[180px] snap-start"
                 >
-                  <PropertyCard listing={listing} compact={false} />
+                  <PropertyCard listing={listing} compact={false} modalType={modalType} />
                 </div>
               ))}
 

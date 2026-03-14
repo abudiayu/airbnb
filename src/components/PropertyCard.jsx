@@ -1,7 +1,8 @@
 import { useState } from "react";
 import ListingModal from "./ListingModal";
+import ExperienceModal from "./ExperienceModal";
 
-const PropertyCard = ({ listing, compact = false }) => {
+const PropertyCard = ({ listing, compact = false, modalType = "listing" }) => {
   const [isFavorite, setIsFavorite] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -130,7 +131,10 @@ const PropertyCard = ({ listing, compact = false }) => {
       </div>
     </div>
 
-    <ListingModal listing={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+    {modalType === "experience"
+      ? <ExperienceModal listing={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      : <ListingModal listing={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+    }
     </>
   );
 };
