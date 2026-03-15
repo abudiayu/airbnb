@@ -118,21 +118,30 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
         {/* Title */}
         <h1 className="text-2xl font-semibold text-gray-900 mb-2">{listing.title}</h1>
         
-        {/* Image Gallery - 2×2 equal grid (left col stacked, right col stacked) */}
-        <div className="relative rounded-xl overflow-hidden mb-8 h-[400px]">
-          <div className="grid grid-cols-2 grid-rows-2 gap-2 h-full">
-            {images.slice(0, 4).map((img, index) => (
-              <div key={index} className="cursor-pointer overflow-hidden">
+        {/* Image Gallery — 1 big left, 2×2 grid right (Airbnb style) */}
+        <div className="relative flex flex-col md:flex-row gap-2 rounded-xl overflow-hidden mb-8 h-auto md:h-[320px]">
+          {/* Large image — left ~55% */}
+          <div className="w-full md:w-[55%] h-[220px] md:h-full flex-shrink-0 overflow-hidden">
+            <img
+              src={images[0]}
+              alt="Main"
+              className="w-full h-full object-cover hover:brightness-95 transition-all cursor-pointer"
+            />
+          </div>
+          {/* 2×2 grid — right ~45% */}
+          <div className="w-full md:w-[45%] grid grid-cols-2 grid-rows-2 gap-2 h-[220px] md:h-full">
+            {images.slice(1, 5).map((img, i) => (
+              <div key={i} className="overflow-hidden">
                 <img
                   src={img}
-                  alt={`Gallery ${index + 1}`}
-                  className="w-full h-full object-cover hover:brightness-90 transition-all"
+                  alt={`Gallery ${i + 1}`}
+                  className="w-full h-full object-cover hover:brightness-95 transition-all cursor-pointer"
                 />
               </div>
             ))}
           </div>
 
-          <button className="absolute bottom-4 right-4 bg-white px-4 py-2 rounded-lg border border-gray-900 font-semibold text-sm hover:bg-gray-50 transition-colors flex items-center gap-2">
+          <button className="absolute bottom-4 right-4 bg-white px-4 py-2 rounded-lg border border-gray-300 font-semibold text-sm hover:bg-gray-50 transition-colors flex items-center gap-2 shadow-sm">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
             </svg>
@@ -400,50 +409,6 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
               </div>
             </div>
 
-            {/* Things to know */}
-            <div className="py-8 border-b border-gray-200">
-              <h2 className="text-xl font-semibold mb-6">Things to know</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {/* House rules */}
-                <div>
-                  <h3 className="font-semibold mb-4">House rules</h3>
-                  <div className="space-y-3 text-gray-700">
-                    <div>Check-in: After 3:00 PM</div>
-                    <div>Checkout: 11:00 AM</div>
-                    <div>2 guests maximum</div>
-                  </div>
-                  <button className="mt-4 font-semibold underline text-gray-900 hover:text-gray-600">
-                    Show more
-                  </button>
-                </div>
-
-                {/* Safety & property */}
-                <div>
-                  <h3 className="font-semibold mb-4">Safety & property</h3>
-                  <div className="space-y-3 text-gray-700">
-                    <div>No carbon monoxide alarm</div>
-                    <div>No smoke alarm</div>
-                    <div>Security camera/recording device</div>
-                  </div>
-                  <button className="mt-4 font-semibold underline text-gray-900 hover:text-gray-600">
-                    Show more
-                  </button>
-                </div>
-
-                {/* Cancellation policy */}
-                <div>
-                  <h3 className="font-semibold mb-4">Cancellation policy</h3>
-                  <div className="space-y-3 text-gray-700">
-                    <div>Free cancellation before Mar 8</div>
-                    <div>Review the Host's full cancellation policy which applies even if you cancel for illness or disruptions caused by COVID-19.</div>
-                  </div>
-                  <button className="mt-4 font-semibold underline text-gray-900 hover:text-gray-600">
-                    Show more
-                  </button>
-                </div>
-              </div>
-            </div>
-
             {/* Reviews Section */}
             <div className="py-8 border-b border-gray-200">
               <div className="flex items-center gap-2 mb-8">
@@ -537,217 +502,214 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
               </div>
             </div>
 
-            {/* Location Map */}
+            {/* Location — title + description above full-width map */}
             <div className="py-8">
-              <h2 className="text-xl font-semibold mb-6">Where you'll be</h2>
-              <div className="rounded-xl overflow-hidden mb-4">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.1739899625!2d55.27440731501205!3d25.197197383881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e5084295162!2sBurj%20Khalifa!5e0!3m2!1sen!2sae!4v1234567890"
-                  width="100%"
-                  height="400"
-                  style={{ border: 0 }}
-                  allowFullScreen=""
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
-              <p className="text-gray-700 mb-2 font-semibold">{listing.location}</p>
-              <p className="text-gray-600">
+              <h2 className="text-xl font-semibold mb-2">Where you'll be</h2>
+              <p className="text-gray-700 font-semibold mb-1">{listing.location}</p>
+              <p className="text-gray-600 text-sm mb-6">
                 Located in the heart of the city with easy access to major attractions, restaurants, and shopping centers.
               </p>
             </div>
 
-            {/* Meet your host */}
-            <div className="py-8 border-t border-gray-200">
-              <h2 className="text-xl font-semibold mb-6">Meet your host</h2>
-              <div className="bg-white border border-gray-300 rounded-xl p-8">
-                <div className="flex items-start gap-6 mb-6">
-                  <div className="text-center">
-                    <img
-                      src="https://i.pravatar.cc/150?img=12"
-                      alt="Host"
-                      className="w-24 h-24 rounded-full mb-2"
-                    />
-                    <h3 className="font-semibold text-lg">Abdul Qadir</h3>
-                    <p className="text-sm text-gray-600">Superhost</p>
-                  </div>
-                  <div className="flex-1">
-                    <div className="grid grid-cols-3 gap-4 mb-4">
-                      <div>
-                        <div className="text-xl font-semibold">{listing.reviews}</div>
-                        <div className="text-xs text-gray-600">Reviews</div>
-                      </div>
-                      <div>
-                        <div className="text-xl font-semibold">{listing.rating}★</div>
-                        <div className="text-xs text-gray-600">Rating</div>
-                      </div>
-                      <div>
-                        <div className="text-xl font-semibold">11</div>
-                        <div className="text-xs text-gray-600">Months hosting</div>
-                      </div>
-                    </div>
-                    <p className="text-sm text-gray-700 mb-4">
-                      Response rate: 100%<br />
-                      Responds within an hour
-                    </p>
-                    <button 
-                      className="w-full border border-gray-900 rounded-lg py-3 font-semibold hover:bg-gray-50 transition-colors">
-                      Message host
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Right Column - Booking Card */}
           <div className="lg:col-span-1">
-            <div className="sticky top-32 border border-gray-300 rounded-xl p-6 shadow-xl">
-              {/* Rare find badge */}
-              <div className="flex items-center gap-2 mb-4 p-3 bg-pink-50 rounded-lg">
-                <span className="text-pink-500">💎</span>
-                <span className="text-sm font-semibold">Rare find! This place is usually booked</span>
-              </div>
+            <div className="sticky top-32 border border-gray-300 rounded-xl p-3 shadow-lg w-full max-w-[280px]">
 
-              <div className="flex items-baseline gap-1 mb-6">
-                <span className="text-2xl font-semibold">${listing.price}</span>
-                <span className="text-gray-600">for {nights} {nights === 1 ? 'night' : 'nights'}</span>
+              {/* Price + breakdown link */}
+              <div className="flex items-baseline justify-between mb-0.5">
+                <span className="text-xl font-semibold">${listing.price}</span>
+                <button className="text-[10px] font-semibold underline text-gray-600 hover:text-gray-900">
+                  Show price breakdown
+                </button>
               </div>
+              <p className="text-xs text-gray-500 mb-3">for {nights} {nights === 1 ? 'night' : 'nights'}</p>
 
-              <div className="border border-gray-300 rounded-lg mb-4">
+              {/* Dates + Guests */}
+              <div className="border border-gray-300 rounded-lg mb-3 text-xs">
                 <div className="grid grid-cols-2 border-b border-gray-300">
-                  <button
-                    onClick={() => setIsCalendarOpen(true)}
-                    className="p-3 border-r border-gray-300 text-left hover:bg-gray-50 transition-colors flex items-start gap-2"
-                  >
-                    <svg className="w-4 h-4 mt-0.5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    <div className="flex-1">
-                      <div className="text-xs font-semibold uppercase">Check-in</div>
-                      <div className="text-sm text-gray-900">{formatDate(checkInDate)}</div>
-                    </div>
+                  <button onClick={() => setIsCalendarOpen(true)} className="p-2 border-r border-gray-300 text-left hover:bg-gray-50 transition-colors">
+                    <div className="text-[9px] font-semibold uppercase tracking-wide text-gray-500">Check-in</div>
+                    <div className="text-gray-900">{formatDate(checkInDate)}</div>
                   </button>
-                  <button
-                    onClick={() => setIsCalendarOpen(true)}
-                    className="p-3 text-left hover:bg-gray-50 transition-colors flex items-start gap-2"
-                  >
-                    <svg className="w-4 h-4 mt-0.5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    <div className="flex-1">
-                      <div className="text-xs font-semibold uppercase">Checkout</div>
-                      <div className="text-sm text-gray-900">{formatDate(checkOutDate)}</div>
-                    </div>
+                  <button onClick={() => setIsCalendarOpen(true)} className="p-2 text-left hover:bg-gray-50 transition-colors">
+                    <div className="text-[9px] font-semibold uppercase tracking-wide text-gray-500">Checkout</div>
+                    <div className="text-gray-900">{formatDate(checkOutDate)}</div>
                   </button>
                 </div>
                 <div className="relative" ref={guestDropdownRef}>
-                  <button
-                    onClick={() => setShowGuestDropdown(!showGuestDropdown)}
-                    className="w-full p-3 text-left hover:bg-gray-50 transition-colors"
-                  >
-                    <div className="text-xs font-semibold uppercase">Guests</div>
-                    <div className="text-sm text-gray-900">{guests} {guests === 1 ? 'guest' : 'guests'}</div>
+                  <button onClick={() => setShowGuestDropdown(!showGuestDropdown)} className="w-full p-2 text-left hover:bg-gray-50 transition-colors">
+                    <div className="text-[9px] font-semibold uppercase tracking-wide text-gray-500">Guests</div>
+                    <div className="text-gray-900">{guests} {guests === 1 ? 'guest' : 'guests'}</div>
                   </button>
-                  
-                  {/* Guest Dropdown */}
                   {showGuestDropdown && (
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-300 rounded-lg shadow-xl z-10 p-4">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="font-semibold">Guests</span>
-                        <div className="flex items-center gap-3">
-                          <button
-                            onClick={() => setGuests(Math.max(1, guests - 1))}
-                            disabled={guests <= 1}
-                            className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
-                              guests <= 1
-                                ? "border-gray-200 text-gray-300 cursor-not-allowed"
-                                : "border-gray-400 text-gray-600 hover:border-gray-900 hover:text-gray-900"
-                            }`}
-                          >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
-                            </svg>
+                    <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-lg shadow-xl z-10 p-3">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="font-semibold text-xs">Guests</span>
+                        <div className="flex items-center gap-2">
+                          <button onClick={() => setGuests(Math.max(1, guests - 1))} disabled={guests <= 1}
+                            className={`w-7 h-7 rounded-full border-2 flex items-center justify-center transition-colors ${guests <= 1 ? "border-gray-200 text-gray-300 cursor-not-allowed" : "border-gray-400 text-gray-600 hover:border-gray-900"}`}>
+                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" /></svg>
                           </button>
-                          <span className="w-8 text-center font-semibold">{guests}</span>
-                          <button
-                            onClick={() => setGuests(guests + 1)}
-                            className="w-8 h-8 rounded-full border-2 border-gray-400 text-gray-600 hover:border-gray-900 hover:text-gray-900 flex items-center justify-center transition-colors"
-                          >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                            </svg>
+                          <span className="w-5 text-center font-semibold text-xs">{guests}</span>
+                          <button onClick={() => setGuests(guests + 1)}
+                            className="w-7 h-7 rounded-full border-2 border-gray-400 text-gray-600 hover:border-gray-900 flex items-center justify-center transition-colors">
+                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
                           </button>
                         </div>
                       </div>
-                      <button
-                        onClick={() => setShowGuestDropdown(false)}
-                        className="w-full py-2 text-sm font-semibold text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
-                      >
-                        Close
-                      </button>
+                      <button onClick={() => setShowGuestDropdown(false)} className="w-full py-1.5 text-xs font-semibold hover:bg-gray-50 rounded-lg transition-colors">Close</button>
                     </div>
                   )}
                 </div>
               </div>
 
-              <button 
-                onClick={handleReserve}
-                className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold py-3 rounded-lg hover:from-rose-600 hover:to-pink-600 transition-all mb-4"
-              >
+              {/* Rates */}
+              <p className="text-[10px] font-semibold text-gray-700 mb-1.5">Rates</p>
+              <div className="space-y-1.5 mb-3">
+                <label className="flex items-start gap-2 border border-gray-300 rounded-lg p-2 cursor-pointer hover:border-gray-500 transition-colors">
+                  <input type="radio" name="rate" defaultChecked className="mt-0.5 accent-gray-900 w-3 h-3" />
+                  <div>
+                    <p className="text-[11px] font-semibold text-gray-900">Non-refundable · ${(listing.price * nights * 0.95).toFixed(2)} total</p>
+                    <p className="text-[10px] text-gray-500 mt-0.5 leading-tight">Free cancellation for 24 hours. After that, non-refundable.</p>
+                  </div>
+                </label>
+                <label className="flex items-start gap-2 border border-gray-300 rounded-lg p-2 cursor-pointer hover:border-gray-500 transition-colors">
+                  <input type="radio" name="rate" className="mt-0.5 accent-gray-900 w-3 h-3" />
+                  <div>
+                    <p className="text-[11px] font-semibold text-gray-900">Refundable · ${(listing.price * nights * 1.04).toFixed(2)} total</p>
+                    <p className="text-[10px] text-gray-500 mt-0.5 leading-tight">Free cancellation before March 29. Partial refund after.</p>
+                  </div>
+                </label>
+              </div>
+
+              <button onClick={handleReserve} className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold py-2 rounded-lg hover:from-rose-600 hover:to-pink-600 transition-all text-xs">
                 Reserve
-              </button>
-
-              <p className="text-center text-sm text-gray-600 mb-6">You won't be charged yet</p>
-
-              <div className="space-y-3 pb-6 border-b border-gray-200">
-                <div className="flex justify-between">
-                  <span className="underline">${listing.price} x {nights} {nights === 1 ? 'night' : 'nights'}</span>
-                  <span>${listing.price * nights}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="underline">Cleaning fee</span>
-                  <span>${cleaningFee}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="underline">Service fee</span>
-                  <span>${serviceFee}</span>
-                </div>
-              </div>
-
-              <div className="flex justify-between font-semibold pt-6">
-                <span>Total</span>
-                <span>${totalPrice}</span>
-              </div>
-
-              <button className="w-full mt-6 text-sm text-gray-600 hover:underline flex items-center justify-center gap-1">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
-                </svg>
-                Report this listing
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Airbnb Originals footer */}
-      <div className="bg-[#f0ede8] py-16 px-6 text-center">
-        <div className="max-w-sm mx-auto">
-          <div className="text-6xl mb-6">🪶</div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">
-            Airbnb Originals are<br />designed for Airbnb
-          </h2>
-          <p className="text-sm text-gray-700 mb-8">
-            Airbnb Originals are vetted for quality and hosted by the world's most interesting people.{" "}
-            <a href="#" className="underline font-medium hover:text-gray-900">Learn more</a>
-          </p>
+      {/* Full-width map — Airbnb style: contained with margins + border radius */}
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-10 lg:px-20 pb-10">
+        <div className="rounded-2xl overflow-hidden border border-gray-200">
+          <iframe
+            title="Location map"
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(listing.location)}&output=embed`}
+            width="100%"
+            style={{ border: 0, display: "block", height: "480px" }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
-        <p className="text-sm text-gray-600 mt-8">
-          See an issue?{" "}
-          <a href="#" className="underline font-medium hover:text-gray-900">Report this listing</a>
-        </p>
       </div>
+
+      {/* Neighborhood + Meet your host + Things to know — after map */}
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-10 lg:px-20 py-10 space-y-10">
+
+        {/* Neighborhood highlights */}
+        <div className="border-b border-gray-200 pb-10">
+          <h2 className="text-xl font-semibold mb-3">Neighborhood highlights</h2>
+          <p className="text-gray-700 text-sm leading-relaxed line-clamp-3">
+            {listing.location.split(',')[0]} is a nice area with lots of restaurants and cafes. We eat out way too much so just ask me if you need any help finding a nice place to eat :-)
+          </p>
+          <button className="mt-2 text-sm font-semibold underline hover:text-gray-600 transition-colors">Show more</button>
+        </div>
+
+        {/* Meet your host */}
+        <div className="border-b border-gray-200 pb-10">
+          <h2 className="text-xl font-semibold mb-6">Meet your host</h2>
+          <div className="flex flex-col sm:flex-row gap-8">
+            {/* Host card */}
+            <div className="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col items-center text-center w-full sm:w-56 flex-shrink-0 shadow-sm">
+              <img src="https://i.pravatar.cc/150?img=12" alt="Host" className="w-16 h-16 rounded-full mb-2" />
+              <h3 className="font-semibold text-base">Abdul Qadir</h3>
+              <p className="text-xs text-gray-500 mb-3">Host</p>
+              <div className="grid grid-cols-3 gap-2 w-full text-center border-t border-gray-100 pt-3">
+                <div>
+                  <div className="font-semibold text-sm">{listing.reviews}</div>
+                  <div className="text-[10px] text-gray-500">Reviews</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-sm">{listing.rating}</div>
+                  <div className="text-[10px] text-gray-500">Rating</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-sm">5</div>
+                  <div className="text-[10px] text-gray-500">Years hosting</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Host details */}
+            <div className="flex-1 space-y-3 text-sm text-gray-700">
+              <div className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" /></svg>
+                <span>Speaks English, French, and German</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                <span>Lives in {listing.location}</span>
+              </div>
+              <button className="text-sm font-semibold underline hover:text-gray-600 transition-colors">Host details</button>
+
+              <div className="pt-2 border-t border-gray-100 space-y-1 text-gray-600">
+                <p>Response rate: 100%</p>
+                <p>Responds within a day</p>
+              </div>
+
+              <button className="mt-2 border border-gray-900 rounded-lg px-5 py-2.5 text-sm font-semibold hover:bg-gray-50 transition-colors">
+                Message host
+              </button>
+
+              <div className="flex items-start gap-2 bg-gray-50 rounded-xl p-3 mt-3">
+                <svg className="w-4 h-4 text-gray-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                <p className="text-xs text-gray-600">To help protect your payment, always use Airbnb to send money and communicate with hosts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Things to know */}
+        <div>
+          <h2 className="text-xl font-semibold mb-6">Things to know</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            {/* Cancellation policy */}
+            <div>
+              <h3 className="font-semibold mb-3">Cancellation policy</h3>
+              <p className="text-gray-600 leading-relaxed">Free cancellation for 24 hours. After that, the reservation is non-refundable.</p>
+              <p className="text-gray-600 mt-1">Review this host's full policy for details.</p>
+              <button className="mt-2 font-semibold underline hover:text-gray-600 transition-colors">Learn more</button>
+            </div>
+            {/* House rules */}
+            <div>
+              <h3 className="font-semibold mb-3">House rules</h3>
+              <div className="space-y-1.5 text-gray-600">
+                <p>Check-in: 3:00 PM – 10:00 PM</p>
+                <p>Checkout before 11:00 AM</p>
+                <p>2 guests maximum</p>
+              </div>
+              <button className="mt-2 font-semibold underline hover:text-gray-600 transition-colors">Learn more</button>
+            </div>
+            {/* Safety & property */}
+            <div>
+              <h3 className="font-semibold mb-3">Safety &amp; property</h3>
+              <div className="space-y-1.5 text-gray-600">
+                <p>Carbon monoxide alarm not reported</p>
+                <p>Smoke alarm not reported</p>
+                <p>Not suitable for infants (under 2 years)</p>
+              </div>
+              <button className="mt-2 font-semibold underline hover:text-gray-600 transition-colors">Learn more</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <Footer />
 
       {/* Booking Calendar Modal */}
       <BookingCalendar
