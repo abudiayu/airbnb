@@ -44,11 +44,11 @@ export const experiences = [
     title: "Street Art Walking Tour",
     host: "Hosted by Alex",
     location: "Brooklyn, New York",
-    image: "https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1561059488-916d69792237?w=800&q=80",
     images: [
-      "https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?w=800&q=80",
+      "https://images.unsplash.com/photo-1561059488-916d69792237?w=800&q=80",
       "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&q=80",
-      "https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=800&q=80"
+      "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=800&q=80"
     ],
     price: 45,
     rating: 4.92,

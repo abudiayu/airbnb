@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ListingModal from "./ListingModal";
 import ExperienceModal from "./ExperienceModal";
+import ServiceModal from "./ServiceModal";
 
 const PropertyCard = ({ listing, compact = false, modalType = "listing" }) => {
   const [isFavorite, setIsFavorite] = useState(false);
@@ -133,6 +134,8 @@ const PropertyCard = ({ listing, compact = false, modalType = "listing" }) => {
 
     {modalType === "experience"
       ? <ExperienceModal listing={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      : modalType === "service"
+      ? <ServiceModal listing={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       : <ListingModal listing={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     }
     </>

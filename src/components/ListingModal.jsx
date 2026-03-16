@@ -411,94 +411,76 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
 
             {/* Reviews Section */}
             <div className="py-8 border-b border-gray-200">
-              <div className="flex items-center gap-2 mb-8">
-                <svg className="w-6 h-6 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-                <h2 className="text-xl font-semibold">5.0 · 45 reviews</h2>
+              {/* Header */}
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-lg">⭐</span>
+                <span className="font-semibold text-lg">5.0</span>
               </div>
+              <p className="text-sm text-gray-600 mb-1">Rated 5.0 out of 5 from 16 reviews.</p>
 
               {/* Guest favorite badge */}
-              <div className="flex items-center gap-6 mb-8 p-6 bg-gray-50 rounded-xl">
-                <div className="text-6xl">🏆</div>
+              <div className="flex items-center gap-3 mb-6 p-4 bg-gray-50 rounded-xl">
+                <span className="text-3xl">🏆</span>
                 <div>
-                  <h3 className="text-xl font-semibold mb-2">Guest favorite</h3>
-                  <p className="text-gray-700">
-                    This home is in the <span className="font-semibold">top 1%</span> of eligible listings based on ratings, reviews, and reliability
-                  </p>
+                  <p className="font-semibold text-sm">Guest favorite</p>
+                  <p className="text-xs text-gray-600">This home is in the top 10% of eligible listings based on ratings, reviews, and reliability</p>
                 </div>
               </div>
 
-              {/* Rating breakdown */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                {/* Overall rating bars */}
-                <div>
-                  <h3 className="font-semibold mb-4">Overall rating</h3>
-                  <div className="space-y-2">
-                    {[
-                      { stars: 5, percentage: 100 },
-                      { stars: 4, percentage: 0 },
-                      { stars: 3, percentage: 0 },
-                      { stars: 2, percentage: 0 },
-                      { stars: 1, percentage: 0 }
-                    ].map((item) => (
-                      <div key={item.stars} className="flex items-center gap-3">
-                        <span className="text-sm w-2">{item.stars}</span>
-                        <div className="flex-1 h-1 bg-gray-200 rounded-full overflow-hidden">
-                          <div 
-                            className="h-full bg-gray-900 rounded-full"
-                            style={{ width: `${item.percentage}%` }}
-                          ></div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Category ratings */}
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { label: "Cleanliness", rating: "5.0", icon: (
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                      </svg>
-                    )},
-                    { label: "Accuracy", rating: "5.0", icon: (
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    )},
-                    { label: "Check-in", rating: "5.0", icon: (
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                      </svg>
-                    )},
-                    { label: "Communication", rating: "5.0", icon: (
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                      </svg>
-                    )},
-                    { label: "Location", rating: "5.0", icon: (
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                    )},
-                    { label: "Value", rating: "5.0", icon: (
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                      </svg>
-                    )}
-                  ].map((category) => (
-                    <div key={category.label} className="flex items-start gap-3">
-                      <div className="text-gray-700">{category.icon}</div>
+              {/* Horizontal scrollable review cards */}
+              <p className="text-xs text-gray-500 mb-3">1 of 16 items showing</p>
+              <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide" style={{ scrollSnapType: "x mandatory" }}>
+                {[
+                  { name: "Ellie", years: 8, date: "1 day ago", text: "Louis was such a lovely host, really friendly and always very responsive. The house was stunning looked just like the photos and was great. Super clean. Would stay again! Thank you." },
+                  { name: "Rebecca", years: 2, date: "February 2026", text: "Had the pleasure of staying in this beautiful 3 bed house.. for my sons 10th birthday he very much enjoyed playing with the activitie table. The host Louis was fantastic and if i come up that way again will deffo be booking here again well worth the money. Thank you so much ❤️" },
+                  { name: "Claire", years: 3, date: "January 2026", text: "Booked this place for our contractors as the location was perfect. Louis has been a great host, smooth check in, plenty of information, and very responsive. The place itself was brilliant. Would book again and highly recommend." },
+                  { name: "Ceyda", years: 2, date: "December 2025", text: "Spectacular host and home! Extremely clean, spacious and exactly as described. Louis the host is very helpful, responsive & friendly. The property was perfect and we all felt right at home. Thank you ever so much!" },
+                  { name: "James", years: 3, date: "January 2026", text: "Great place to stay while we were working in the area. Would definitely recommend staying at this property" },
+                  { name: "Anwar", years: 11, date: "January 2026", text: "very nice house and all facilities and ammenities are as described." },
+                  { name: "Enver", years: 7, date: "December 2025", text: "Place was really clean and had absolutely everything you need and more will absolutely be staying again" },
+                  { name: "Gareth", years: 3, date: "December 2025", text: "we were staying there first work. place was immaculate and host very responsive. local shop down the road and excellent chippy. would definitely recommend" },
+                  { name: "Clare", years: 3, date: "3 weeks ago", text: "Lovely clean and well equipped property. Will stay again! Thanks Louis" },
+                  { name: "Antonio", years: 7, date: "December 2025", text: "10/10 very clean and very easy to check in! Beautiful and pristine accommodation" },
+                  { name: "Lee", years: 4, date: "February 2026", text: "Very pleased with the accommodation, would stay again!" },
+                  { name: "Stephen", years: 8, date: "January 2026", text: "Great stay for a nice family get-away!" },
+                  { name: "Kenneth", years: 7, date: "February 2026", text: "excellent host" },
+                  { name: "Sue", years: 10, date: "February 2026", text: "Highly recommended" },
+                  { name: "Rikin", years: 11, date: "December 2025", text: "Great place. Super clean" },
+                  { name: "Dan", years: 11, date: "November 2025", text: "Good host" },
+                ].map((review, idx) => (
+                  <div
+                    key={review.name}
+                    className="flex-shrink-0 w-72 border border-gray-200 rounded-2xl p-4 flex flex-col gap-3"
+                    style={{ scrollSnapAlign: "start" }}
+                  >
+                    {/* Reviewer info */}
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={`https://i.pravatar.cc/150?img=${idx + 1}`}
+                        alt={review.name}
+                        className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                      />
                       <div>
-                        <div className="font-semibold text-sm">{category.label}</div>
-                        <div className="text-sm text-gray-600">{category.rating}</div>
+                        <p className="font-semibold text-sm">{review.name}</p>
+                        <p className="text-xs text-gray-500">{review.years} years on Airbnb</p>
                       </div>
                     </div>
-                  ))}
-                </div>
+                    {/* Stars + date */}
+                    <div className="flex items-center gap-2">
+                      <div className="flex">
+                        {[...Array(5)].map((_, i) => (
+                          <svg key={i} className="w-3 h-3 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                          </svg>
+                        ))}
+                      </div>
+                      <span className="text-xs text-gray-500">· {review.date}</span>
+                    </div>
+                    {/* Review text */}
+                    <p className="text-sm text-gray-700 line-clamp-4 leading-relaxed">{review.text}</p>
+                    <button className="text-xs font-semibold underline text-gray-900 hover:text-gray-600 text-left">Show more</button>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -599,7 +581,7 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
             title="Location map"
             src={`https://maps.google.com/maps?q=${encodeURIComponent(listing.location)}&output=embed`}
             width="100%"
-            style={{ border: 0, display: "block", height: "480px" }}
+            style={{ border: 0, display: "block", height: "300px" }}
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -710,6 +692,24 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
       </div>
 
       <Footer />
+
+      {/* Mobile bottom booking bar — replaces Search/Favorites/Profile on this page */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 px-4 py-3 flex items-center justify-between gap-3">
+        <div className="flex-1 min-w-0">
+          <p className="font-semibold text-sm text-gray-900 truncate">
+            ${listing.price * nights} <span className="font-normal text-gray-600">for {nights} nights</span>
+            <span className="text-gray-400 font-normal"> · Apr 3 – 5</span>
+          </p>
+          <p className="text-xs text-gray-500">${listing.price * nights} for {nights} nights</p>
+          <p className="text-xs text-gray-500">$0 today · <span className="text-gray-700">Free cancellation before March 29</span></p>
+        </div>
+        <button
+          onClick={handleReserve}
+          className="flex-shrink-0 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold text-sm px-5 py-3 rounded-xl hover:from-rose-600 hover:to-pink-600 transition-all"
+        >
+          Reserve
+        </button>
+      </div>
 
       {/* Booking Calendar Modal */}
       <BookingCalendar

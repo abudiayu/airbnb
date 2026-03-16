@@ -1,25 +1,22 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import HorizontalListings from "../components/HorizontalListings";
-import { services } from "../data/services";
+import { serviceCategories } from "../data/services";
 
-// Map services to the shape PropertyCard expects
 const toListingShape = (svc) => ({
   id: svc.id,
-  title: svc.description,
-  location: svc.title,
+  title: svc.title,
+  location: svc.host,
   image: svc.image,
   images: [svc.image],
   price: svc.price,
   rating: svc.rating,
   reviews: svc.reviews,
-  date: "per session",
-  isSuperhost: false,
+  date: svc.priceUnit === "group" ? "per group" : "per guest",
+  isSuperhost: svc.isSuperhost,
 });
 
 const Services = () => {
-  const listings = services.map(toListingShape);
-
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
@@ -32,12 +29,15 @@ const Services = () => {
         </div>
       </div>
 
-      {/* Listings — same horizontal scroll as Home */}
-      <HorizontalListings
-        title="Available Services"
-        listings={listings}
-        showSeeAll={false}
-      />
+      {serviceCategories.map((group) => (
+        <HorizontalListings
+          key={group.category}
+          title={group.category}
+          listings={group.items.map(toListingShape)}
+          showSeeAll={true}
+          modalType="service"
+        />
+      ))}
 
       <Footer />
     </div>

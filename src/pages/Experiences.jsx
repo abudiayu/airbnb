@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import HorizontalListings from "../components/HorizontalListings";
 import { experiences } from "../data/experiences";
+import { cityExperiences } from "../data/cityExperiences";
 
 // Map experiences to the shape PropertyCard expects, keeping extra fields for ExperienceModal
 const toListingShape = (exp) => ({
@@ -70,13 +71,34 @@ const Experiences = () => {
         </div>
       </div>
 
-      {/* Listings — same horizontal scroll as Home */}
+      {/* Filtered results */}
       <HorizontalListings
         title={CATEGORIES.find((c) => c.id === selectedCategory)?.name ?? "All Experiences"}
         listings={filtered}
         showSeeAll={false}
         modalType="experience"
       />
+
+      {/* Popular with travelers — city sections */}
+      <div className="max-w-[2520px] mx-auto px-10 sm:px-12 lg:px-16 pt-6 pb-2">
+        <h2 className="text-2xl font-semibold">Popular with travelers from your area</h2>
+      </div>
+
+      {cityExperiences.map((group) => (
+        <HorizontalListings
+          key={group.city}
+          title={`Experiences in ${group.city}`}
+          listings={group.items.map((e) => ({
+            ...e,
+            date: "",
+            images: [e.image],
+            isSuperhost: e.isSuperhost,
+          }))}
+          showSeeAll={true}
+          modalType="experience"
+        />
+      ))}
+
 
       <Footer />
     </div>
