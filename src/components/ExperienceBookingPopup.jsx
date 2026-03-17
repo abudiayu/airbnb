@@ -9,7 +9,7 @@ const TIMES = [
 ];
 
 const ExperienceBookingPopup = ({ isOpen, onClose, price = 50 }) => {
-  const [showLogin, setShowLogin] = useState(false);
+  // const [showLogin, setShowLogin] = useState(false);
   const [selectedTime, setSelectedTime] = useState(TIMES[0]);
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
@@ -94,17 +94,11 @@ const ExperienceBookingPopup = ({ isOpen, onClose, price = 50 }) => {
                 <span className="text-base font-bold text-gray-900">${total}</span>
               </div>
             </div>
-            <button
-              onClick={() => setShowLogin(true)}
-              className="w-full bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3.5 rounded-xl transition-colors text-sm"
-            >
-              Reserve
-            </button>
             <p className="text-center text-xs text-gray-500 -mt-2 pb-2">You won't be charged yet</p>
           </div>
         </div>
       </div>
-      <LoginModal isOpen={showLogin} onClose={() => setShowLogin(false)} />
+      {/* <LoginModal isOpen={showLogin} onClose={() => setShowLogin(false)} /> */}
     </>
   );
 };

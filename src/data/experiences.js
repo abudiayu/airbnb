@@ -44,11 +44,11 @@ export const experiences = [
     title: "Street Art Walking Tour",
     host: "Hosted by Alex",
     location: "Brooklyn, New York",
-    image: "https://images.unsplash.com/photo-1561059488-916d69792237?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=800&q=80",
     images: [
-      "https://images.unsplash.com/photo-1561059488-916d69792237?w=800&q=80",
-      "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&q=80",
-      "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=800&q=80"
+      "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=800&q=80",
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
+      "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80"
     ],
     price: 45,
     rating: 4.92,
@@ -64,11 +64,11 @@ export const experiences = [
     title: "Mountain Hiking Adventure",
     host: "Hosted by Sarah",
     location: "Aspen, Colorado",
-    image: "https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=800&q=80",
     images: [
-      "https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=80",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80",
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
+      "https://images.unsplash.com/photo-1511381939415-e44015466834?w=800&q=80",
+      "https://images.unsplash.com/photo-1548907040-4baa42d10919?w=800&q=80",
+      "https://images.unsplash.com/photo-1606312619070-d48b4cbc4d23?w=800&q=80"
     ],
     price: 120,
     rating: 4.96,

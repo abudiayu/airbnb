@@ -5,6 +5,7 @@ import LocationPopup from "./LocationPopup";
 import DatePopup from "./DatePopup";
 import GuestPopup from "./GuestPopup";
 import LanguagePopup from "./LanguagePopup";
+import LoginModal from "./LoginModal";
 import AirLogo from "../assets/Airbnb-Logo.png"
 import { Link } from "react-router-dom";
 import HomeIcon from "../assets/images-removebg-preview.png"
@@ -20,6 +21,9 @@ const Navbar = () => {
   const [location, setLocation] = useState("");
   const [dateRange, setDateRange] = useState({ checkIn: null, checkOut: null });
   const [guests, setGuests] = useState({ adults: 0, children: 0, infants: 0, pets: 0 });
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const [showFavorites, setShowFavorites] = useState(false);
+  const [mobileActiveTab, setMobileActiveTab] = useState("search");
   
   const navigate = useNavigate();
   const searchRef = useRef(null);
@@ -428,30 +432,68 @@ const Navbar = () => {
     <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50">
       <div className="flex items-center justify-around py-3">
         {/* Search */}
-        <button className="flex flex-col items-center gap-1">
-          <svg className="w-6 h-6 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button
+          className="flex flex-col items-center gap-1"
+          onClick={() => {
+            setMobileActiveTab("search");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
+          <svg className={`w-6 h-6 ${mobileActiveTab === "search" ? "text-rose-500" : "text-gray-500"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <span className="text-[10px] font-medium text-rose-500">Search</span>
+          <span className={`text-[10px] font-medium ${mobileActiveTab === "search" ? "text-rose-500" : "text-gray-500"}`}>Search</span>
         </button>
 
         {/* Favorites */}
-        <button className="flex flex-col items-center gap-1">
-          <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button
+          className="flex flex-col items-center gap-1"
+          onClick={() => { setMobileActiveTab("favorites"); setShowFavorites(true); }}
+        >
+          <svg className={`w-6 h-6 ${mobileActiveTab === "favorites" ? "text-rose-500" : "text-gray-500"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
-          <span className="text-[10px] font-medium text-gray-500">Favorites</span>
+          <span className={`text-[10px] font-medium ${mobileActiveTab === "favorites" ? "text-rose-500" : "text-gray-500"}`}>Favorites</span>
         </button>
 
         {/* Profile */}
-        <button className="flex flex-col items-center gap-1">
-          <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button
+          className="flex flex-col items-center gap-1"
+          onClick={() => { setMobileActiveTab("profile"); setShowLoginModal(true); }}
+        >
+          <svg className={`w-6 h-6 ${mobileActiveTab === "profile" ? "text-rose-500" : "text-gray-500"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
           </svg>
-          <span className="text-[10px] font-medium text-gray-500">Profile</span>
+          <span className={`text-[10px] font-medium ${mobileActiveTab === "profile" ? "text-rose-500" : "text-gray-500"}`}>Profile</span>
         </button>
       </div>
     </div>
+
+    {/* Favorites bottom sheet */}
+    {showFavorites && (
+      <div className="md:hidden fixed inset-0 z-[90] flex flex-col justify-end" onClick={() => { setShowFavorites(false); setMobileActiveTab("search"); }}>
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="relative bg-white rounded-t-3xl p-6 pb-10" onClick={(e) => e.stopPropagation()}>
+          <div className="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-5" />
+          <h2 className="text-xl font-semibold text-gray-900 mb-6">Favorites</h2>
+          <div className="flex flex-col items-center text-center py-8 gap-3">
+            <svg className="w-14 h-14 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <p className="text-gray-900 font-semibold">Log in to view your favorites</p>
+            <p className="text-sm text-gray-500">You can create, view, or edit wishlists once you've logged in.</p>
+            <button
+              onClick={() => { setShowFavorites(false); setShowLoginModal(true); }}
+              className="mt-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold px-8 py-3 rounded-xl transition-colors text-sm"
+            >
+              Log in
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <LoginModal isOpen={showLoginModal} onClose={() => { setShowLoginModal(false); setMobileActiveTab("search"); }} />
     </>
   );
 };

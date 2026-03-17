@@ -15,6 +15,7 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
   const guestDropdownRef = useRef(null);
 
   const handleReserve = () => {
+    onClose();
     navigate(`/book/${listing.id}`, {
       state: {
         listing,
@@ -81,14 +82,24 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
       <Navbar />
 
       {/* Close Button */}
-      <button
-        onClick={onClose}
-        className="fixed top-20 left-4 z-10 p-2 bg-white rounded-full shadow-lg hover:bg-gray-100 transition-colors"
-      >
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+        <button
+          onClick={onClose} // this calls the modal close function
+          className="fixed top-20 left-4 z-10 p-2 bg-white rounded-full shadow-lg hover:bg-gray-100 transition-colors"
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
 
       {/* Sticky Navigation Tabs */}
       <div className="sticky top-20 bg-white border-b border-gray-200 z-40">
@@ -496,7 +507,7 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
           </div>
 
           {/* Right Column - Booking Card */}
-          <div className="lg:col-span-1">
+          <div className=" hidden md:block">
             <div className="sticky top-32 border border-gray-300 rounded-xl p-3 shadow-lg w-full max-w-[280px]">
 
               {/* Price + breakdown link */}
@@ -548,7 +559,7 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
               </div>
 
               {/* Rates */}
-              <p className="text-[10px] font-semibold text-gray-700 mb-1.5">Rates</p>
+              <p className="text-[10px] font-semibold text-gray-700 mb-1.5 ">Rates</p>
               <div className="space-y-1.5 mb-3">
                 <label className="flex items-start gap-2 border border-gray-300 rounded-lg p-2 cursor-pointer hover:border-gray-500 transition-colors">
                   <input type="radio" name="rate" defaultChecked className="mt-0.5 accent-gray-900 w-3 h-3" />
@@ -714,7 +725,7 @@ const ListingModal = ({ listing, isOpen, onClose }) => {
       {/* Booking Calendar Modal */}
       <BookingCalendar
         isOpen={isCalendarOpen}
-        onClose={() => setIsCalendarOpen(false)}
+        onClose={() => setIsCalendarOpen(true)}
         onSelectDates={handleSelectDates}
         initialCheckIn={checkInDate}
         initialCheckOut={checkOutDate}

@@ -44,6 +44,11 @@ const BookingPage = () => {
 
   const diamondImg = "https://png.pngtree.com/png-vector/20241227/ourlarge/pngtree-pink-diamond-isolated-transparent-png-image_14913155.png";
 
+  // ✅ Simply close modal after login, stay on BookingPage
+  const handleLoginSuccess = () => {
+    setShowLoginModal(false);
+  };
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar/>
@@ -58,17 +63,16 @@ const BookingPage = () => {
           </button>
           <h1 className="text-3xl font-semibold">Confirm and pay</h1>
         </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-16">
           <div>
             <div className="pb-8 border-b border-gray-200">
               <h2 className="text-xl font-semibold mb-5">1. Choose when to pay</h2>
               <div className="space-y-3">
-                <label className={"flex items-start gap-4 p-4 border-2 rounded-xl cursor-pointer " + (payNow ? "border-gray-900" : "border-gray-200")}>
+                <label className={`flex items-start gap-4 p-4 border-2 rounded-xl cursor-pointer ${payNow ? "border-gray-900" : "border-gray-200"}`}>
                   <input type="radio" name="pay" checked={payNow} onChange={() => setPayNow(true)} className="mt-0.5 accent-gray-900" />
                   <p className="font-semibold text-sm">Pay ${totalPrice.toFixed(2)} now</p>
                 </label>
-                <label className={"flex items-start gap-4 p-4 border-2 rounded-xl cursor-pointer " + (!payNow ? "border-gray-900" : "border-gray-200")}>
+                <label className={`flex items-start gap-4 p-4 border-2 rounded-xl cursor-pointer ${!payNow ? "border-gray-900" : "border-gray-200"}`}>
                   <input type="radio" name="pay" checked={!payNow} onChange={() => setPayNow(false)} className="mt-0.5 accent-gray-900" />
                   <div>
                     <p className="font-semibold text-sm">Pay $0 now</p>
@@ -79,49 +83,60 @@ const BookingPage = () => {
                   </div>
                 </label>
               </div>
-              <button onClick={() => setShowLoginModal(true)} className="mt-6 w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold py-4 rounded-xl text-base cursor-pointer">Next</button>
+              <button
+                onClick={() => setShowLoginModal(true)}
+                className="mt-6 w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold py-4 rounded-xl text-base cursor-pointer"
+              >
+                Next
+              </button>
             </div>
-
             <div className="py-8 border-b border-gray-200">
               <h2 className="text-xl font-semibold text-gray-400">2. Add a payment method</h2>
             </div>
-
             <div className="py-8">
               <h2 className="text-xl font-semibold text-gray-400">3. Review your reservation</h2>
             </div>
           </div>
 
           {/* DESKTOP CARD */}
-          <div className="hidden md:block">
+          <div>
             <div className="border border-gray-200 rounded-2xl p-6 sticky top-28 shadow-sm">
-              <p className="font-semibold text-xl mb-2">${listing.price}</p>
-              <button className="underline text-sm mb-2">Show price breakdown</button>
-              <p className="text-gray-700 mb-2">for {nights} nights</p>
-
-              <div className="border-t border-gray-200 pt-4 space-y-2">
+              <div className="flex gap-4 pb-5 border-b border-gray-200">
+                <img src={listing.image} alt={listing.title} className="w-20 h-20 rounded-xl object-cover flex-shrink-0" />
                 <div>
-                  <p className="font-semibold text-sm">Check-in</p>
-                  <p className="text-gray-600 text-sm">{checkInDate}</p>
-                </div>
-                <div>
-                  <p className="font-semibold text-sm">Checkout</p>
-                  <p className="text-gray-600 text-sm">{checkOutDate}</p>
-                </div>
-                <div>
-                  <p className="font-semibold text-sm">Guests</p>
-                  <p className="text-gray-600 text-sm">{guests} {guests === 1 ? "guest" : "guests"}</p>
+                  <h3 className="font-semibold text-sm leading-snug mb-1">{listing.title}</h3>
+                  <div className="flex items-center gap-1 text-xs text-gray-600">
+                    <svg className="w-3 h-3 text-gray-800" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <span className="font-semibold text-gray-900">{listing.rating}</span>
+                    <span>({listing.reviews})</span>
+                    {listing.isSuperhost && <><span className="mx-1">·</span><span>Guest favorite</span></>}
+                  </div>
                 </div>
               </div>
-
-              <div className="border-t border-gray-200 pt-4 space-y-2">
-                <p className="font-semibold text-sm">Rates</p>
-                <p className="text-gray-600 text-sm">Non-refundable · ${(listing.price * nights + serviceFee).toFixed(2)} total</p>
-                <p className="text-gray-600 text-sm">Free cancellation for 24 hours. After that, non-refundable.</p>
-                <p className="text-gray-600 text-sm">Refundable · ${(listing.price * nights + serviceFee + cleaningFee).toFixed(2)} total</p>
-                <p className="text-gray-600 text-sm">Free cancellation before March 29. Partial refund after.</p>
+              <div className="py-4 border-b border-gray-200">
+                <p className="font-semibold text-sm mb-0.5">Free cancellation</p>
+                <p className="text-xs text-gray-600">Cancel before {payLaterDate} for a full refund. <button className="underline font-semibold text-gray-900">Full policy</button></p>
               </div>
-
-              <button className="mt-4 w-full bg-black text-white py-3 rounded-xl font-semibold">Reserve</button>
+              <div className="py-4 border-b border-gray-200 flex justify-between items-start">
+                <div><p className="font-semibold text-sm mb-0.5">Dates</p><p className="text-sm text-gray-600">{dateLabel}</p></div>
+                <button className="text-sm font-semibold underline">Change</button>
+              </div>
+              <div className="py-4 border-b border-gray-200 flex justify-between items-start">
+                <div><p className="font-semibold text-sm mb-0.5">Guests</p><p className="text-sm text-gray-600">{guests} {guests === 1 ? "adult" : "adults"}</p></div>
+                <button className="text-sm font-semibold underline">Change</button>
+              </div>
+              <div className="py-4 border-b border-gray-200 space-y-2 text-sm">
+                <p className="font-semibold mb-2">Price details</p>
+                <div className="flex justify-between"><span className="underline">{nights} nights x ${listing.price}</span><span>${(listing.price * nights).toFixed(2)}</span></div>
+                <div className="flex justify-between font-semibold pt-2 border-t border-gray-100"><span>Total USD</span><span>${totalPrice.toFixed(2)}</span></div>
+              </div>
+              <button className="mt-3 text-sm font-semibold underline">Price breakdown</button>
+              <div className="flex items-center gap-2 mt-4 pt-4 border-t border-gray-200">
+                <img src={diamondImg} alt="" className="w-8 h-8 object-contain flex-shrink-0" />
+                <div><p className="text-sm font-semibold text-gray-900">Rare find!</p><p className="text-xs text-gray-600">This place is usually booked.</p></div>
+              </div>
             </div>
           </div>
         </div>
@@ -138,7 +153,6 @@ const BookingPage = () => {
           </button>
         </div>
 
-        {/* MOBILE FORM ONLY - Summary CARD HIDDEN */}
         <div className="px-5">
           <div className="py-5">
             <p className="font-semibold text-base mb-4">Choose when to pay</p>
@@ -160,11 +174,21 @@ const BookingPage = () => {
         </div>
 
         <div className="fixed bottom-0 left-0 right-0 bg-white px-5 py-4 z-[60]">
-          <button onClick={() => setShowLoginModal(true)} className="w-full bg-black text-white font-semibold py-4 rounded-2xl text-base">Next</button>
+          <button
+            onClick={() => setShowLoginModal(true)}
+            className="w-full bg-black text-white font-semibold py-4 rounded-2xl text-base"
+          >
+            Next
+          </button>
         </div>
       </div>
 
-      <LoginModal isOpen={showLoginModal} onClose={() => setShowLoginModal(false)} />
+      {/* LOGIN MODAL */}
+      <LoginModal
+        isOpen={showLoginModal}
+        onClose={() => setShowLoginModal(false)}
+        onSuccess={handleLoginSuccess} // ✅ Simply closes modal, stay on page
+      />
     </div>
   );
 };

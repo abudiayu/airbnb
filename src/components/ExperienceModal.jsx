@@ -95,7 +95,7 @@ const ExperienceModal = ({ listing, isOpen, onClose }) => {
       {/* Close button */}
       <button
         onClick={onClose}
-        className="fixed top-20 left-4 z-10 p-2 bg-white rounded-full shadow-lg hover:bg-gray-100 transition-colors"
+        className="fixed top-36 left-4 z-[60] p-2 bg-white rounded-full shadow-lg hover:bg-gray-100 transition-colors"
         aria-label="Close"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
