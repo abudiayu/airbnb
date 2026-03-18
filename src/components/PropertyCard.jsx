@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import ListingModal from "./ListingModal";
 import ExperienceModal from "./ExperienceModal";
 import ServiceModal from "./ServiceModal";
@@ -7,6 +8,7 @@ const PropertyCard = ({ listing, compact = false, modalType = "listing" }) => {
   const [isFavorite, setIsFavorite] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const navigate = useNavigate();
 
   const images = listing.images || [listing.image];
 
@@ -22,7 +24,10 @@ const PropertyCard = ({ listing, compact = false, modalType = "listing" }) => {
 
   return (
     <>
-      <div className="group cursor-pointer" onClick={() => setIsModalOpen(true)}>
+      <div className="group cursor-pointer" onClick={() => {
+        if (modalType === "experience") navigate(`/experiences/${listing.id}`);
+        else setIsModalOpen(true);
+      }}>
       {/* Image Container */}
       <div className={`relative rounded-xl overflow-hidden mb-3 bg-gray-100 ${
         compact ? "aspect-[4/3]" : "aspect-square"
@@ -133,7 +138,7 @@ const PropertyCard = ({ listing, compact = false, modalType = "listing" }) => {
     </div>
 
     {modalType === "experience"
-      ? <ExperienceModal listing={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      ? <ExperienceModal experience={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       : modalType === "service"
       ? <ServiceModal listing={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       : <ListingModal listing={listing} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />

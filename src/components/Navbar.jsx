@@ -189,7 +189,7 @@ const Navbar = () => {
 
           {/* Right: Actions */}
           <div className="flex items-center gap-2">
-            <a href="#" className="hidden lg:block text-sm font-semibold text-gray-800 hover:bg-gray-50 px-3 py-2 rounded-full transition-colors whitespace-nowrap">
+            <a href="#" onClick={(e) => { e.preventDefault(); navigate("/login"); }} className="hidden lg:block text-sm font-semibold text-gray-800 hover:bg-gray-50 px-3 py-2 rounded-full transition-colors whitespace-nowrap cursor-pointer">
               Become a host
             </a>
 

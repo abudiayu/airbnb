@@ -15,7 +15,7 @@ export const experiences = [
     reviews: 342,
     duration: "3 hours",
     category: "Water Activities",
-    description: "Experience the magic of San Francisco Bay at sunset. Sail past the Golden Gate Bridge and Alcatraz while enjoying complimentary drinks and snacks.",
+    description: "I've been sailing the Bay my whole life, and there's nothing quite like watching the sun drop behind the Golden Gate while you're out on the water. I want to share that feeling with you. We'll cast off from the marina in the late afternoon and make our way past Alcatraz, with the city skyline glowing behind us. I'll teach you the basics of sailing if you're curious, or you can simply sit back with a drink in hand and let the wind do the work. By the time we return to the dock, you'll understand why I never want to leave this place.",
     included: ["Drinks and snacks", "Safety equipment", "Professional guide", "Photo opportunities"],
     languages: ["English", "Spanish"]
   },
@@ -35,7 +35,7 @@ export const experiences = [
     reviews: 567,
     duration: "4 hours",
     category: "Food & Drink",
-    description: "Learn to make authentic Italian pasta from scratch in a traditional Roman kitchen. Enjoy your creations with local wine.",
+    description: "I grew up in a Roman kitchen watching my grandmother turn simple ingredients into something extraordinary. Pasta wasn't a recipe in our house — it was a ritual. I want to pass that on to you. We'll start by making fresh dough from scratch, then shape it into the forms that have fed my family for generations. While we cook, I'll open a bottle of local wine and we'll talk about food, Rome, and life. By the end, you'll sit down to eat what you made, and I promise it will taste better than anything you've had before.",
     included: ["All ingredients", "Wine tasting", "Recipe book", "Meal"],
     languages: ["English", "Italian"]
   },
@@ -55,7 +55,7 @@ export const experiences = [
     reviews: 289,
     duration: "2.5 hours",
     category: "Art & Culture",
-    description: "Explore Brooklyn's vibrant street art scene with a local artist. Discover hidden murals and learn about the stories behind them.",
+    description: "I've been painting murals in Brooklyn for over a decade, and I still find new pieces every week. This neighborhood is a living gallery — it changes constantly, and most people walk right past it. I want to slow you down and show you what's really here. We'll wander through streets most tourists never find, stopping at pieces that tell the stories of the people who made them. I'll share what I know about the artists, the movements, and the politics behind the paint. You'll leave seeing the city completely differently.",
     included: ["Local guide", "Photo stops", "Art history insights"],
     languages: ["English"]
   },
@@ -75,7 +75,7 @@ export const experiences = [
     reviews: 421,
     duration: "5 hours",
     category: "Nature & Outdoors",
-    description: "Hike through stunning mountain trails with breathtaking views. Perfect for nature lovers and photography enthusiasts.",
+    description: "I've been guiding these mountains for fifteen years, and they still take my breath away. There's a trail I want to take you on that most visitors never find — it climbs through aspen groves, opens onto a ridge with views that stretch for a hundred miles, and drops back down through meadows full of wildflowers in summer. We'll move at a pace that lets you actually take it in. I'll point out the wildlife signs, the geology, the history of this land. By the time we're back, you'll feel like you've earned something real.",
     included: ["Hiking gear", "Snacks and water", "Professional guide", "Transportation"],
     languages: ["English"]
   },
@@ -95,7 +95,7 @@ export const experiences = [
     reviews: 378,
     duration: "3.5 hours",
     category: "Food & Drink",
-    description: "Tour beautiful vineyards and taste premium wines. Learn about winemaking from expert sommeliers.",
+    description: "I came to Napa Valley twenty years ago for a harvest season and never left. Wine has a way of doing that to you. I want to take you beyond the tasting rooms and into the vineyards themselves — to walk the rows, feel the soil, and understand why this valley produces something the rest of the world can't replicate. We'll visit three estates I know personally, taste wines that rarely make it onto public menus, and pair them with local cheeses and charcuterie. By the end, you won't just enjoy wine differently — you'll talk about it differently too.",
     included: ["Wine tastings", "Vineyard tour", "Cheese pairing", "Transportation"],
     languages: ["English", "French"]
   },
@@ -115,7 +115,7 @@ export const experiences = [
     reviews: 256,
     duration: "2 hours",
     category: "Water Activities",
-    description: "Learn to surf with professional instructors on Malibu's famous beaches. All skill levels welcome!",
+    description: "I grew up on this beach. I was riding waves before I could ride a bike, and I've been teaching people to surf here for the past eight years. There's a moment that happens with every single student — usually about forty minutes in — where everything clicks and they stand up for the first time. I live for that moment. We'll start on the sand so you understand what your body needs to do, then we'll get in the water and I'll be right there with you. By the end of the session, you'll have stood up on a board in the Pacific Ocean. That's a promise.",
     included: ["Surfboard rental", "Wetsuit", "Professional instruction", "Photos"],
     languages: ["English", "Spanish"]
   },
@@ -135,7 +135,7 @@ export const experiences = [
     reviews: 412,
     duration: "3 hours",
     category: "Art & Culture",
-    description: "Capture Paris's iconic landmarks with a professional photographer. Learn composition and lighting techniques.",
+    description: "I moved to Paris to study photography and never left — that was twelve years ago. I know this city the way most people know their own neighborhood, and I know exactly where the light falls perfectly at every hour of the day. I want to take you to the spots that don't make it onto postcards: the quiet courtyards, the bridges at golden hour, the side streets where the architecture tells a story no one is reading. I'll teach you how to see light, how to compose a frame, and how to capture the feeling of a place rather than just its surface.",
     included: ["Professional guidance", "Photo editing tips", "Best photo spots", "Digital photos"],
     languages: ["English", "French"]
   },
@@ -155,7 +155,7 @@ export const experiences = [
     reviews: 334,
     duration: "2.5 hours",
     category: "Wellness",
-    description: "Find inner peace with yoga and meditation in a serene Balinese setting. All levels welcome.",
+    description: "I've been practicing yoga in Bali for over a decade, and what this island does to your nervous system is unlike anything else on earth. The air, the sound of the jungle, the way time slows down here — it creates the perfect conditions to go inward. We'll begin with gentle movement to open the body, then move into a guided meditation that draws on Balinese Hindu traditions I've spent years learning. You don't need any experience. You just need to show up and be willing to be still for a little while. Most people leave feeling like they've slept for a week.",
     included: ["Yoga mat", "Refreshments", "Guided meditation", "Wellness tips"],
     languages: ["English", "Indonesian"]
   },
@@ -175,7 +175,7 @@ export const experiences = [
     reviews: 298,
     duration: "4 hours",
     category: "Water Activities",
-    description: "Explore the underwater world of the Caribbean. Discover colorful coral reefs and tropical fish with certified instructors.",
+    description: "I've been diving the reefs off Cancun for fifteen years, and they still surprise me. The Caribbean here is something else — visibility that stretches thirty meters, coral formations that look like alien architecture, and fish in colors you didn't know existed. We'll start with a full safety briefing and equipment check, then take the boat out to two different dive sites I've chosen specifically for their beauty and accessibility. Whether you're a first-timer or a certified diver, I'll make sure you see something today that you'll be talking about for years.",
     included: ["Diving equipment", "Boat transportation", "Certified guide", "Underwater photos"],
     languages: ["English", "Spanish"]
   },
@@ -195,7 +195,7 @@ export const experiences = [
     reviews: 523,
     duration: "3 hours",
     category: "Nature & Outdoors",
-    description: "Float above the fairy chimneys and valleys of Cappadocia at sunrise. An unforgettable bucket-list experience.",
+    description: "I was born in Cappadocia, and I've been flying balloons over this landscape for over twenty years. People come from every corner of the world to see these valleys, and I still feel lucky every single morning when I watch the sun rise from the basket. We launch before dawn, when the air is calm and the light is just beginning to turn the rock formations gold. You'll drift over fairy chimneys, ancient cave churches, and vineyards that have been here for thousands of years. We'll land with a champagne toast and a certificate to mark the occasion. It's the kind of morning you don't forget.",
     included: ["Balloon ride", "Champagne toast", "Flight certificate", "Hotel pickup"],
     languages: ["English", "Turkish"]
   },
@@ -215,7 +215,7 @@ export const experiences = [
     reviews: 445,
     duration: "3.5 hours",
     category: "Food & Drink",
-    description: "Learn the art of sushi making from a master chef. Create your own rolls and nigiri in an authentic Tokyo kitchen.",
+    description: "I trained under a sushi master in Tokyo for seven years before opening my own kitchen, and the thing I learned most is that sushi is about patience and respect — for the fish, for the rice, for the craft. I want to share that with you. We'll start by preparing the rice the proper way, which most people get wrong, then move on to slicing fish, rolling maki, and shaping nigiri by hand. I'll show you the techniques that took me years to learn, broken down so you can actually do them. We'll taste sake along the way, and at the end you'll sit down to eat everything you made.",
     included: ["All ingredients", "Chef instruction", "Sake tasting", "Take-home recipes"],
     languages: ["English", "Japanese"]
   },
@@ -235,7 +235,7 @@ export const experiences = [
     reviews: 367,
     duration: "2 hours",
     category: "Art & Culture",
-    description: "Experience authentic flamenco in an intimate tablao. Enjoy passionate performances with traditional Spanish tapas.",
+    description: "Flamenco is not a performance — it's a conversation between the dancer, the guitarist, and the singer, and it happens in real time. I've been dancing since I was five years old, and I've spent my life in the tablaos of Seville where this art form was born. I want you to experience it the way locals do: up close, in a small room, where you can feel the stomp of the feet in your chest and see the emotion in the dancer's face. We'll start with tapas and a drink so you can settle in, and then the show begins. Afterward, I'll teach you a few basic steps so you understand what your body just witnessed.",
     included: ["Live performance", "Tapas and drinks", "Reserved seating", "Photo opportunities"],
     languages: ["English", "Spanish"]
   },
@@ -255,7 +255,7 @@ export const experiences = [
     reviews: 234,
     duration: "3 hours",
     category: "Nature & Outdoors",
-    description: "Ride through scenic mountain trails on well-trained horses. Perfect for beginners and experienced riders alike.",
+    description: "My family has ranched this land in Montana for four generations, and there's no better way to see it than from the back of a horse. I'll match you with one of our horses based on your experience level — we have gentle, patient animals for beginners and spirited ones for riders who want a challenge. We'll head out through the foothills, cross a creek, and climb to a ridge where you can see for fifty miles in every direction. I'll tell you about the history of this land, the wildlife that shares it with us, and what it actually means to live here. It's a side of Montana most visitors never see.",
     included: ["Horse rental", "Safety equipment", "Trail guide", "Refreshments"],
     languages: ["English"]
   },
@@ -275,7 +275,7 @@ export const experiences = [
     reviews: 389,
     duration: "2.5 hours",
     category: "Food & Drink",
-    description: "Create your own Belgian chocolates from scratch. Learn tempering techniques and take home your delicious creations.",
+    description: "Belgium takes chocolate seriously, and so do I. I've been a chocolatier in Brussels for eighteen years, and I still get excited every time I work with a new cacao. In this workshop, I'll walk you through the entire process — from understanding where the beans come from and how they're processed, to tempering chocolate by hand and molding it into something beautiful. You'll make truffles, pralines, and a few shapes of your own design. I'll share the tricks that took me years to learn, and you'll leave with a box of chocolates you made yourself and the knowledge to make more at home.",
     included: ["All ingredients", "Apron and tools", "Recipe booklet", "Chocolate samples"],
     languages: ["English", "French", "Dutch"]
   },
@@ -295,7 +295,7 @@ export const experiences = [
     reviews: 312,
     duration: "4 hours",
     category: "Water Activities",
-    description: "Paddle along the stunning coastline and snorkel in crystal-clear waters. Spot sea turtles and tropical fish.",
+    description: "I've been a marine naturalist on Maui for twelve years, and the coastline here never gets old. We'll launch kayaks from a beach that most tourists drive right past, then paddle along the lava cliffs where spinner dolphins sometimes come to rest in the mornings. When we reach the snorkel spot, I'll brief you on what you're about to see — green sea turtles are almost guaranteed, and on a good day we get eagle rays and reef sharks in the distance. The water is so clear here that even first-time snorkelers feel completely at home. We'll end back on the beach with cold water and stories.",
     included: ["Kayak rental", "Snorkel gear", "Waterproof bag", "Guide and photos"],
     languages: ["English"]
   },
@@ -315,7 +315,7 @@ export const experiences = [
     reviews: 267,
     duration: "2.5 hours",
     category: "Art & Culture",
-    description: "Get your hands dirty and create your own pottery on the wheel. A relaxing and creative experience for all levels.",
+    description: "I've been a potter in Portland for over a decade, and I still find the wheel meditative every single time I sit down at it. There's something about working with clay that forces you to slow down and pay attention — you can't rush it, and it won't let you fake it. I'll start you off with the basics of centering and opening, then guide you through pulling up the walls of a bowl or cup. Most people are surprised by how quickly they get a feel for it. We'll glaze your piece at the end, and I'll fire it and ship it to you once it's done.",
     included: ["Clay and materials", "Wheel time", "Firing service", "Glazing options"],
     languages: ["English"]
   },
@@ -335,7 +335,7 @@ export const experiences = [
     reviews: 456,
     duration: "3.5 hours",
     category: "Nature & Outdoors",
-    description: "Soar through the rainforest canopy on thrilling zip lines. Experience breathtaking views and wildlife spotting.",
+    description: "I've been guiding zip line tours through this rainforest for eight years, and the canopy here is one of the most biodiverse places on the planet. We'll start with a safety briefing and gear check, then head up into the trees on a series of platforms connected by lines that range from gentle glides to full-speed runs over the treetops. Along the way I'll point out the wildlife — sloths, toucans, howler monkeys — that most people miss because they're moving too fast. We'll end with a walk through the forest floor so you can see the ecosystem from both perspectives.",
     included: ["Safety equipment", "Professional guides", "Transportation", "Refreshments"],
     languages: ["English", "Spanish"]
   },
@@ -355,7 +355,7 @@ export const experiences = [
     reviews: 401,
     duration: "4 hours",
     category: "Food & Drink",
-    description: "Hunt for truffles with trained dogs in the Tuscan countryside. Enjoy a traditional lunch with your findings.",
+    description: "My family has farmed this land in Tuscany for five generations, and the truffle is the most mysterious thing that grows here. You can't plant it, you can't force it — you can only find it, and only if you know where to look. My dog Nero has been hunting with me for six years and he's never wrong. We'll head out into the oak forest in the early morning, when the scent is strongest, and follow Nero through the trees until he finds something. When he does, I'll show you how to unearth it without damaging it. Afterward, we'll bring our findings back to the farmhouse for a lunch cooked with what we found.",
     included: ["Truffle hunting", "Trained dog", "Lunch with wine", "Truffle samples"],
     languages: ["English", "Italian"]
   },
@@ -375,7 +375,7 @@ export const experiences = [
     reviews: 278,
     duration: "3 hours",
     category: "Art & Culture",
-    description: "Learn spray paint techniques and create your own street art masterpiece. Explore Berlin's famous art districts.",
+    description: "I've been painting walls in Berlin for fifteen years, and this city gave me everything I know about art. The Wall fell before I was born, but its legacy is everywhere — in the murals, the squats, the culture of reclaiming public space with paint. I want to take you into that world. We'll start with a walk through the neighborhoods where the scene lives, then I'll hand you a can and teach you the fundamentals: pressure, distance, layering, lettering. You'll work on a canvas you take home, and if you want, we'll find a legal wall where you can try the real thing.",
     included: ["Spray paint supplies", "Canvas to take home", "Art tour", "Photos"],
     languages: ["English", "German"]
   },
@@ -395,7 +395,7 @@ export const experiences = [
     reviews: 534,
     duration: "2.5 hours",
     category: "Nature & Outdoors",
-    description: "Fly over the Swiss Alps with an experienced pilot. Experience the thrill of paragliding with stunning mountain views.",
+    description: "I've been flying tandem paragliders over the Alps for twelve years, and the view from up there never loses its power. Interlaken sits between two lakes with the Eiger, Mönch, and Jungfrau rising behind it — from the air, it looks like something out of a painting. We'll take a short drive up to the launch site, I'll brief you on what to expect, and then we'll run off the mountain together. Within seconds you'll be soaring. The flight lasts about fifteen minutes and covers terrain that would take hours to hike. I'll capture the whole thing on camera so you have something to show people who won't believe you.",
     included: ["Tandem flight", "Safety equipment", "Photos and video", "Transportation"],
     languages: ["English", "German", "French"]
   },
@@ -415,7 +415,7 @@ export const experiences = [
     reviews: 345,
     duration: "2 hours",
     category: "Food & Drink",
-    description: "Master the art of cocktail making with a professional bartender. Learn classic and modern recipes in a fun atmosphere.",
+    description: "I've been bartending in New Orleans for twelve years, and this city has the most interesting cocktail culture in America. We invented the Sazerac here. We invented the Ramos Gin Fizz. Cocktails aren't just drinks in New Orleans — they're history. I want to teach you how to make a few of the classics properly, then show you how to riff on them. We'll cover technique — shaking, stirring, muddling, the right way to build a drink — and we'll taste everything we make. By the end you'll have the confidence to make something genuinely good for anyone who comes to your home.",
     included: ["All ingredients", "Recipe cards", "Cocktail samples", "Bar tools demo"],
     languages: ["English"]
   },
@@ -435,7 +435,7 @@ export const experiences = [
     reviews: 678,
     duration: "6 hours",
     category: "Nature & Outdoors",
-    description: "Experience the Big Five on an unforgettable safari adventure. Expert guides ensure amazing wildlife encounters.",
+    description: "I've been a ranger in Kruger for twenty-two years, and I still feel the same thing every morning when I drive out into the bush — a kind of alertness, a sense that anything could happen. That's what I want you to feel. We'll head out in the 4x4 before sunrise, when the predators are still active and the light is extraordinary. I know the territories of the lion prides, the leopard's favorite trees, the waterholes where elephants come to drink. I can't promise you the Big Five in a single morning, but I can promise you that whatever we find, you'll understand it in a way that a photograph never captures.",
     included: ["4x4 safari vehicle", "Professional guide", "Lunch and drinks", "Binoculars"],
     languages: ["English", "Afrikaans"]
   },
@@ -455,7 +455,7 @@ export const experiences = [
     reviews: 412,
     duration: "2.5 hours",
     category: "Art & Culture",
-    description: "Learn authentic Argentine tango from professional dancers. Experience the passion and elegance of this iconic dance.",
+    description: "Carlos and I have been dancing tango together for eighteen years, and we met on a dance floor in Buenos Aires. Tango is not just a dance here — it's the way people communicate, the way they grieve, the way they fall in love. We want to give you a real introduction to it, not a tourist version. We'll start with the embrace, which is everything in tango, then work through the basic walk and a few simple figures. By the end of the lesson, we'll take you to a milonga — a real tango social — so you can feel what it's like to dance among people who have been doing this their whole lives.",
     included: ["Dance instruction", "Practice session", "Milonga visit", "Refreshments"],
     languages: ["English", "Spanish"]
   },
@@ -475,7 +475,7 @@ export const experiences = [
     reviews: 389,
     duration: "5 hours",
     category: "Nature & Outdoors",
-    description: "Scale Yosemite's famous granite walls with expert instruction. Perfect for beginners and intermediate climbers.",
+    description: "I've been climbing in Yosemite for twenty years, and the granite here is unlike anything else in the world. It's smooth, it's steep, and it demands your full attention — which is exactly why I love it. I'll take you to routes I've chosen specifically for their beauty and their accessibility to newer climbers. We'll start on the ground with movement drills so your body understands what it needs to do, then we'll get on the rock. I'll be on belay the whole time, coaching you through each move. Most people surprise themselves with what they can do. The valley looks completely different from thirty feet up.",
     included: ["Climbing gear", "Safety equipment", "Professional guide", "Park entry"],
     languages: ["English"]
   },
@@ -495,7 +495,7 @@ export const experiences = [
     reviews: 567,
     duration: "3 hours",
     category: "Food & Drink",
-    description: "Learn traditional pasta making from an Italian grandmother. Create fresh pasta and enjoy your homemade meal.",
+    description: "I am eighty-one years old and I have been making pasta in this kitchen since I was seven. My mother taught me, and her mother taught her, and the recipes we use have not changed in three generations. I want to teach you the way I was taught — by feel, not by measurement. We'll make two or three shapes together, and I'll show you how to know when the dough is right just by touching it. My granddaughter will translate, and my son will open a bottle of Chianti. At the end we'll all sit down together and eat what we made. That is how it has always been done in this house.",
     included: ["All ingredients", "Wine pairing", "Recipe book", "Family-style meal"],
     languages: ["English", "Italian"]
   },
@@ -515,7 +515,7 @@ export const experiences = [
     reviews: 489,
     duration: "3.5 hours",
     category: "Water Activities",
-    description: "Spot humpback whales, dolphins, and puffins in their natural habitat. An incredible Arctic ocean adventure.",
+    description: "I've been captaining boats out of Reykjavik for fourteen years, and the ocean here is unlike anything in the warmer latitudes. The water is cold and dark and full of life. Humpback whales feed in the bay from spring through autumn, and on a good day you'll see them breach — a forty-ton animal launching itself completely out of the water thirty meters from the boat. We'll also look for minke whales, white-beaked dolphins, and the puffin colonies on the sea stacks. I'll provide warm overalls because the North Atlantic doesn't care what season it is, and hot chocolate to keep you going.",
     included: ["Boat cruise", "Warm overalls", "Expert guide", "Hot chocolate"],
     languages: ["English", "Icelandic"]
   },
@@ -535,7 +535,7 @@ export const experiences = [
     reviews: 298,
     duration: "2 hours",
     category: "Art & Culture",
-    description: "Learn the ancient art of Japanese calligraphy. Create beautiful characters and take home your artwork.",
+    description: "I studied calligraphy under a master in Kyoto for seven years, and what I learned is that the brush doesn't lie. Every stroke reveals something about the person holding it — their patience, their tension, their state of mind. I want to share that with you. We'll begin with the four treasures: the brush, the ink, the inkstone, and the paper. I'll teach you how to hold the brush correctly, how to load it, and how to make the basic strokes that form the foundation of every character. We'll practice a few meaningful words together, and you'll take your best work home. We'll finish with a traditional tea ceremony.",
     included: ["Calligraphy tools", "Rice paper", "Instruction", "Tea ceremony"],
     languages: ["English", "Japanese"]
   },
@@ -555,7 +555,7 @@ export const experiences = [
     reviews: 423,
     duration: "4 hours",
     category: "Nature & Outdoors",
-    description: "Ride camels through the Sahara Desert at sunset. Experience Berber hospitality with traditional mint tea.",
+    description: "I grew up in the Sahara, and I've been leading treks through these dunes since I was a teenager. The desert looks empty to people who don't know it, but it's full of things — the way the light changes every hour, the tracks of animals that moved through in the night, the silence that isn't really silence at all. We'll mount the camels at the edge of the dunes and ride out as the sun begins to drop. I'll tell you about the Berber traditions of this land, the stars that guided my ancestors, and the tea ceremony that marks the end of every journey. The sunset from the top of a dune here is something you carry with you.",
     included: ["Camel ride", "Desert guide", "Mint tea", "Sunset viewing"],
     languages: ["English", "Arabic", "French"]
   },
@@ -575,7 +575,7 @@ export const experiences = [
     reviews: 356,
     duration: "3 hours",
     category: "Food & Drink",
-    description: "Visit three local breweries and taste unique craft beers. Learn about the brewing process from experts.",
+    description: "Portland has more craft breweries per capita than any other city in America, and I've been brewing here for sixteen years. I know every head brewer in this town personally, and I've arranged access to three of my favorite spots — places that don't do standard tours, but will open their doors for us. We'll go behind the bar, into the fermentation rooms, and talk to the people who actually make the beer. You'll taste things that aren't on the public menu yet, learn how to identify what you're tasting, and understand why Portland became the center of the American craft beer movement.",
     included: ["Brewery visits", "Beer tastings", "Snacks", "Transportation"],
     languages: ["English"]
   },
@@ -595,7 +595,7 @@ export const experiences = [
     reviews: 612,
     duration: "2 hours",
     category: "Nature & Outdoors",
-    description: "Take the ultimate leap from the historic Kawarau Bridge. An adrenaline rush you'll never forget!",
+    description: "I've been running bungee jumps off the Kawarau Bridge for eleven years, and I've watched thousands of people stand on that platform and face something real about themselves. The bridge is historic — this is where commercial bungee jumping was invented in 1988 — and the gorge below it is one of the most beautiful places in New Zealand. I'll walk you through the safety setup, answer every question you have, and stand with you at the edge until you're ready. The jump itself takes about three seconds. What happens in those three seconds is different for everyone, but nobody walks away unchanged.",
     included: ["Bungee jump", "Safety equipment", "Photos and video", "Certificate"],
     languages: ["English"]
   },
@@ -615,7 +615,7 @@ export const experiences = [
     reviews: 334,
     duration: "2.5 hours",
     category: "Food & Drink",
-    description: "Tour an ancient olive grove and taste premium Greek olive oils. Learn about traditional production methods.",
+    description: "My family has tended these olive trees for four generations. The oldest ones on our property are over five hundred years old — they were here before the Ottoman Empire, before the modern Greek state, before almost everything. I want to walk you through the grove and tell you their story. Then we'll taste oils together: fresh-pressed, aged, infused, from different varieties and different harvests. I'll teach you how to taste properly — not just flavor, but texture, bitterness, the finish. You'll leave with a bottle of our oil and a completely different understanding of something you've been pouring on your food your whole life.",
     included: ["Olive grove tour", "Oil tastings", "Greek snacks", "Olive oil bottle"],
     languages: ["English", "Greek"]
   },
@@ -635,7 +635,7 @@ export const experiences = [
     reviews: 501,
     duration: "4 hours",
     category: "Nature & Outdoors",
-    description: "Walk on ancient glaciers and explore ice caves. A once-in-a-lifetime Arctic adventure with stunning views.",
+    description: "I've been guiding on this glacier for nine years, and it changes every season — new crevasses open, ice caves form and collapse, the surface shifts in ways that still surprise me. We'll strap on crampons at the glacier's edge and walk out onto ice that has been accumulating for thousands of years. I'll show you the blue ice deep in the crevasses, the meltwater channels carved by summer sun, and the moraines that mark where the glacier stood a century ago. It's a landscape that makes you feel the scale of geological time in a way that nothing else does. We'll end at the lagoon where icebergs calve into the sea.",
     included: ["Glacier equipment", "Safety gear", "Expert guide", "Photos"],
     languages: ["English", "Icelandic"]
   },
@@ -655,7 +655,7 @@ export const experiences = [
     reviews: 387,
     duration: "2 hours",
     category: "Art & Culture",
-    description: "Learn authentic Cuban salsa in the heart of Havana. Dance to live music and feel the rhythm of Cuba.",
+    description: "In Havana, salsa isn't something you learn — it's something you absorb. It's in the music coming out of every window, in the way people move on the street, in the rhythm of the city itself. I've been teaching here for fifteen years, and my goal is always the same: to get you out of your head and into your body. We'll start with the basic step and the fundamental connection between partners, then build from there. A live musician will play while we work. At the end of the lesson, I'll take you to a local club where real Habaneros dance, and you'll try what you've learned in the place it was born.",
     included: ["Dance lesson", "Live music", "Mojito drink", "Club entry"],
     languages: ["English", "Spanish"]
   },
@@ -675,7 +675,7 @@ export const experiences = [
     reviews: 445,
     duration: "3.5 hours",
     category: "Food & Drink",
-    description: "Craft your own French cheese from fresh milk. Learn traditional techniques and enjoy wine pairings.",
+    description: "I've been making cheese in Lyon for twenty-three years, and this city is the gastronomic capital of France for a reason. Cheese here is taken as seriously as wine, and the two are inseparable. I'll start by walking you through the science of what happens when milk becomes cheese — the cultures, the coagulation, the aging — because understanding the process makes you appreciate the result. Then we'll make a fresh cheese together from scratch, and taste our way through a selection of aged varieties paired with wines I've chosen specifically to complement them. You'll take home the cheese you made and the knowledge to make more.",
     included: ["All ingredients", "Wine tasting", "Cheese samples", "Take-home cheese"],
     languages: ["English", "French"]
   },
@@ -695,7 +695,7 @@ export const experiences = [
     reviews: 623,
     duration: "3 hours",
     category: "Water Activities",
-    description: "Swim alongside gentle sea turtles in crystal-clear Caribbean waters. An unforgettable marine encounter.",
+    description: "I'm a marine biologist, and I've been studying the sea turtle population at Akumal for eleven years. These animals have been swimming in this bay for longer than humans have been watching them, and getting into the water with them is one of the most humbling things I know how to offer someone. We'll snorkel in the shallow reef where the turtles come to feed on sea grass — they're completely unbothered by people who move calmly and respectfully. I'll brief you on how to behave in the water so we don't disturb them, and I'll narrate what you're seeing through hand signals. The visibility here is extraordinary, and the turtles are almost always there.",
     included: ["Snorkel gear", "Life jacket", "Guide", "Underwater photos"],
     languages: ["English", "Spanish"]
   },

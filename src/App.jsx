@@ -20,7 +20,9 @@ import Newsroom from "./pages/footer/Newsroom";
 import NewFeatures from "./pages/footer/NewFeatures";
 import Investors from "./pages/footer/Investors";
 import Experiences from "./pages/Experiences";
+import ExperienceDetail from "./pages/ExperienceDetail";
 import Services from "./pages/Services";
+import LoginPage from "./pages/LoginPage";
 import "./App.css";
 
 function App() {
@@ -48,7 +50,9 @@ function App() {
         <Route path="/new-features" element={<NewFeatures />} />
         <Route path="/investors" element={<Investors />} />
         <Route path="/experiences" element={<Experiences />} />
+        <Route path="/experiences/:experienceId" element={<ExperienceDetail />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/login" element={<LoginPage />} />
       </Routes>
     </Router>
   );

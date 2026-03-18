@@ -2,51 +2,102 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import LanguagePopup from "./LanguagePopup";
 
+const TABS = ["Popular", "Arts & culture", "Beach", "Mountains", "Outdoors", "Things to do", "Travel tips & inspiration", "Airbnb-friendly apartments"];
+
+const DESTINATIONS = {
+  Popular: [
+    "Dallas Apartment rentals", "Tokyo Apartment rentals", "Charlotte Villa rentals",
+    "San Diego Cabin rentals", "Santo Domingo Monthly Rentals", "London Monthly Rentals",
+    "Wilmington Villa rentals", "Key West Apartment rentals", "Nashville Monthly Rentals",
+    "Corpus Christi Cottage rentals", "Detroit Monthly Rentals", "Albuquerque Vacation rentals",
+    "Ocean City Vacation rentals", "Gulf Shores Monthly Rentals", "Galveston Cottage rentals",
+    "Port Aransas Condo rentals", "Washington Apartment rentals",
+  ],
+  "Arts & culture": [
+    "New York Art tours", "Paris Museum stays", "Florence Cultural rentals",
+    "Barcelona Art district", "Berlin Creative stays", "Kyoto Cultural experiences",
+    "Amsterdam Museum quarter", "Rome Historic rentals", "Vienna Cultural stays",
+  ],
+  Beach: [
+    "Miami Beach rentals", "Malibu Beach houses", "Cancún Beach stays",
+    "Bali Beach villas", "Santorini Sea view", "Phuket Beach rentals",
+    "Tulum Beach cabins", "Maui Ocean rentals", "Ibiza Beach stays",
+  ],
+  Mountains: [
+    "Aspen Mountain cabins", "Banff Alpine stays", "Zermatt Chalets",
+    "Whistler Ski rentals", "Chamonix Mountain stays", "Queenstown Alpine",
+    "Vail Ski cabins", "Innsbruck Mountain rentals", "Tahoe Cabin rentals",
+  ],
+  Outdoors: [
+    "Yellowstone Cabin rentals", "Patagonia Eco stays", "Costa Rica Jungle villas",
+    "New Zealand Outdoor stays", "Iceland Nature rentals", "Yosemite Cabins",
+    "Smoky Mountains Cabins", "Grand Canyon Stays", "Moab Desert rentals",
+  ],
+  "Things to do": [
+    "Las Vegas Entertainment stays", "Orlando Theme park rentals", "Tokyo Experiences",
+    "Dubai Adventure stays", "Sydney Activity rentals", "Barcelona Food tours",
+    "New Orleans Jazz stays", "Nashville Music rentals", "Nashville Experiences",
+  ],
+  "Travel tips & inspiration": [
+    "Solo travel guides", "Family vacation tips", "Budget travel stays",
+    "Luxury travel rentals", "Digital nomad stays", "Pet-friendly rentals",
+    "Accessible travel stays", "Eco-friendly rentals", "Romantic getaways",
+  ],
+  "Airbnb-friendly apartments": [
+    "Dallas Airbnb-friendly", "Austin Airbnb-friendly", "Phoenix Airbnb-friendly",
+    "Denver Airbnb-friendly", "Atlanta Airbnb-friendly", "Charlotte Airbnb-friendly",
+    "Nashville Airbnb-friendly", "Orlando Airbnb-friendly", "Tampa Airbnb-friendly",
+  ],
+};
+
 const Footer = () => {
   const [showLanguagePopup, setShowLanguagePopup] = useState(false);
+  const [activeTab, setActiveTab] = useState("Popular");
+  const [showAll, setShowAll] = useState(false);
+
+  const destinations = DESTINATIONS[activeTab] ?? [];
+  const visible = showAll ? destinations : destinations.slice(0, 12);
 
   return (
     <>
       <footer className="bg-gray-50 border-t border-gray-200 mt-12 text-sm text-gray-700">
 
-        {/* Breadcrumb */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4">
-          <div className="flex flex-wrap items-center gap-1 text-xs text-gray-500">
-            {["Airbnb", "United Kingdom", "England", "Greater London", "London"].map((crumb, i, arr) => (
-              <span key={crumb} className="flex items-center gap-1">
-                <a href="#" className="hover:underline">{crumb}</a>
-                {i < arr.length - 1 && <span>›</span>}
-              </span>
-            ))}
-          </div>
-        </div>
+        {/* Inspiration section */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+          <h3 className="font-semibold text-gray-900 text-base mb-5">Inspiration for future getaways</h3>
 
-        {/* Explore other options */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-gray-200">
-          <h3 className="font-semibold text-gray-900 mb-4">Explore other options in and around Wembley Park</h3>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            {[
-              "Durham Vacation rentals", "Paris Vacation rentals", "Picardie Vacation rentals",
-              "Grand Paris Vacation rentals", "Thames River Vacation rentals", "Amsterdam Vacation rentals",
-              "South West Vacation rentals", "Inner London Vacation rentals", "Rivière Vacation rentals",
-            ].map((item) => (
-              <a key={item} href="#" className="text-xs hover:underline text-gray-600">{item}</a>
+          {/* Tabs */}
+          <div className="flex gap-2 flex-wrap mb-6">
+            {TABS.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => { setActiveTab(tab); setShowAll(false); }}
+                className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors whitespace-nowrap ${
+                  activeTab === tab
+                    ? "bg-gray-900 text-white border-gray-900"
+                    : "bg-white text-gray-700 border-gray-200 hover:border-gray-400"
+                }`}
+              >
+                {tab}
+              </button>
             ))}
           </div>
-        </div>
 
-        {/* Other types of stays */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-gray-200">
-          <h3 className="font-semibold text-gray-900 mb-4">Other types of stays on Airbnb</h3>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            {[
-              "London vacation rentals", "London monthly stays",
-              "Apartment vacation rentals in London", "Apartment vacation rentals in Greater London",
-              "Apartment vacation rentals in England", "Apartment vacation rentals in United Kingdom",
-            ].map((item) => (
-              <a key={item} href="#" className="text-xs hover:underline text-gray-600">{item}</a>
+          {/* Destination grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-3">
+            {visible.map((item) => (
+              <a key={item} href="#" className="text-xs text-gray-600 hover:underline leading-snug">{item}</a>
             ))}
           </div>
+
+          {destinations.length > 12 && (
+            <button
+              onClick={() => setShowAll((v) => !v)}
+              className="mt-5 text-sm font-semibold text-gray-900 underline"
+            >
+              {showAll ? "Show less" : "Show more"}
+            </button>
+          )}
         </div>
 
         {/* 4-column links */}
